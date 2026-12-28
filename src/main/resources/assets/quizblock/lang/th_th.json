@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s พยายาม%2$s ขี้โกงจริงๆ!",
+  "quizblock.accion.objetos": "เสกไอเทมให้ตัวเอง",
+  "quizblock.accion.modo": "เปลี่ยนโหมดเกม",
+  "quizblock.accion.dificultad": "เปลี่ยนระดับความยาก",
+  "quizblock.accion.teletransporte": "วาร์ป",
+  "quizblock.accion.criaturas": "เสกสิ่งมีชีวิต",
+  "quizblock.accion.matar": "ฆ่าด้วยคำสั่ง",
+  "quizblock.accion.ventajas": "สร้างความได้เปรียบให้ตัวเอง",
+  "quizblock.accion.clima": "เปลี่ยนเวลาหรือสภาพอากาศ",
+  "quizblock.accion.reglas": "เปลี่ยนกฎของเกม",
+  "quizblock.accion.mundo": "แก้ไขโลกด้วยคำสั่ง",
+  "quizblock.accion.secretos": "สืบความลับของโลก",
+  "quizblock.accion.comando": "ใช้คำสั่ง /%s"
+}

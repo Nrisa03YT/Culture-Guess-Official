@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s prøvede at %2$s. Sikke en snyder!",
+  "quizblock.accion.objetos": "give sig selv genstande",
+  "quizblock.accion.modo": "skifte spiltilstand",
+  "quizblock.accion.dificultad": "ændre sværhedsgraden",
+  "quizblock.accion.teletransporte": "teleportere sig",
+  "quizblock.accion.criaturas": "fremmane væsner",
+  "quizblock.accion.matar": "dræbe med en kommando",
+  "quizblock.accion.ventajas": "give sig selv fordele",
+  "quizblock.accion.clima": "ændre tidspunktet eller vejret",
+  "quizblock.accion.reglas": "ændre spillets regler",
+  "quizblock.accion.mundo": "ændre verden med kommandoer",
+  "quizblock.accion.secretos": "afsløre verdens hemmeligheder",
+  "quizblock.accion.comando": "bruge kommandoen /%s"
+}

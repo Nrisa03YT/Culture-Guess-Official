@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "حاول %1$s أن %2$s. يا له من غشاش!",
+  "quizblock.accion.objetos": "يعطي نفسه أغراضًا",
+  "quizblock.accion.modo": "يغيّر وضع اللعب",
+  "quizblock.accion.dificultad": "يغيّر مستوى الصعوبة",
+  "quizblock.accion.teletransporte": "ينتقل آنيًا",
+  "quizblock.accion.criaturas": "يستدعي مخلوقات",
+  "quizblock.accion.matar": "يقتل باستخدام أمر",
+  "quizblock.accion.ventajas": "يمنح نفسه امتيازات",
+  "quizblock.accion.clima": "يغيّر الوقت أو الطقس",
+  "quizblock.accion.reglas": "يغيّر قواعد اللعبة",
+  "quizblock.accion.mundo": "يعدّل العالم بالأوامر",
+  "quizblock.accion.secretos": "يكشف أسرار العالم",
+  "quizblock.accion.comando": "يستخدم الأمر /%s"
+}

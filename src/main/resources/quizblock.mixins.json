@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.quizblock.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ComandosMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

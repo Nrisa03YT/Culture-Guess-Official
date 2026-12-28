@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s a essayé de %2$s. Quel tricheur !",
+  "quizblock.accion.objetos": "se donner des objets",
+  "quizblock.accion.modo": "changer de mode de jeu",
+  "quizblock.accion.dificultad": "changer la difficulté",
+  "quizblock.accion.teletransporte": "se téléporter",
+  "quizblock.accion.criaturas": "invoquer des créatures",
+  "quizblock.accion.matar": "tuer avec une commande",
+  "quizblock.accion.ventajas": "se donner des avantages",
+  "quizblock.accion.clima": "changer l'heure ou la météo",
+  "quizblock.accion.reglas": "changer les règles du jeu",
+  "quizblock.accion.mundo": "modifier le monde avec des commandes",
+  "quizblock.accion.secretos": "découvrir les secrets du monde",
+  "quizblock.accion.comando": "utiliser la commande /%s"
+}

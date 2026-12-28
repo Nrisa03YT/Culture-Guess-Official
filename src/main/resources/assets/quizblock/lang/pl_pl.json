@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s próbuje %2$s. Ale oszust!",
+  "quizblock.accion.objetos": "dać sobie przedmioty",
+  "quizblock.accion.modo": "zmienić tryb gry",
+  "quizblock.accion.dificultad": "zmienić poziom trudności",
+  "quizblock.accion.teletransporte": "się teleportować",
+  "quizblock.accion.criaturas": "przyzwać stworzenia",
+  "quizblock.accion.matar": "zabić komendą",
+  "quizblock.accion.ventajas": "dać sobie przewagę",
+  "quizblock.accion.clima": "zmienić porę dnia lub pogodę",
+  "quizblock.accion.reglas": "zmienić zasady gry",
+  "quizblock.accion.mundo": "zmieniać świat komendami",
+  "quizblock.accion.secretos": "odkryć sekrety świata",
+  "quizblock.accion.comando": "użyć komendy /%s"
+}

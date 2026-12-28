@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s님이 %2$s 했어요. 완전 치트범이네!",
+  "quizblock.accion.objetos": "자신에게 아이템을 주려고",
+  "quizblock.accion.modo": "게임 모드를 바꾸려고",
+  "quizblock.accion.dificultad": "난이도를 바꾸려고",
+  "quizblock.accion.teletransporte": "순간이동하려고",
+  "quizblock.accion.criaturas": "생명체를 소환하려고",
+  "quizblock.accion.matar": "명령어로 죽이려고",
+  "quizblock.accion.ventajas": "자신에게 이득을 주려고",
+  "quizblock.accion.clima": "시간이나 날씨를 바꾸려고",
+  "quizblock.accion.reglas": "게임 규칙을 바꾸려고",
+  "quizblock.accion.mundo": "명령어로 세계를 바꾸려고",
+  "quizblock.accion.secretos": "세계의 비밀을 캐내려고",
+  "quizblock.accion.comando": "/%s 명령어를 쓰려고"
+}

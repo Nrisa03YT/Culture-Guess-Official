@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s megpróbált %2$s. Micsoda csaló!",
+  "quizblock.accion.objetos": "tárgyakat adni magának",
+  "quizblock.accion.modo": "játékmódot váltani",
+  "quizblock.accion.dificultad": "nehézséget változtatni",
+  "quizblock.accion.teletransporte": "teleportálni",
+  "quizblock.accion.criaturas": "lényeket idézni",
+  "quizblock.accion.matar": "paranccsal ölni",
+  "quizblock.accion.ventajas": "előnyöket szerezni magának",
+  "quizblock.accion.clima": "időt vagy időjárást változtatni",
+  "quizblock.accion.reglas": "játékszabályokat módosítani",
+  "quizblock.accion.mundo": "parancsokkal átalakítani a világot",
+  "quizblock.accion.secretos": "kifürkészni a világ titkait",
+  "quizblock.accion.comando": "használni a(z) /%s parancsot"
+}

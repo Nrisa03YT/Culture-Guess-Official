@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s se pokouší %2$s. To je ale podvodník!",
+  "quizblock.accion.objetos": "dát si předměty",
+  "quizblock.accion.modo": "změnit herní režim",
+  "quizblock.accion.dificultad": "změnit obtížnost",
+  "quizblock.accion.teletransporte": "se teleportovat",
+  "quizblock.accion.criaturas": "vyvolat stvoření",
+  "quizblock.accion.matar": "zabíjet příkazem",
+  "quizblock.accion.ventajas": "dát si výhody",
+  "quizblock.accion.clima": "změnit čas nebo počasí",
+  "quizblock.accion.reglas": "změnit pravidla hry",
+  "quizblock.accion.mundo": "upravit svět příkazy",
+  "quizblock.accion.secretos": "odhalit tajemství světa",
+  "quizblock.accion.comando": "použít příkaz /%s"
+}

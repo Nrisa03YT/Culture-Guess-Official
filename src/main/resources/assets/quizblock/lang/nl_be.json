@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s probeerde %2$s. Wat een valsspeler!",
+  "quizblock.accion.objetos": "zichzelf voorwerpen te geven",
+  "quizblock.accion.modo": "de spelmodus te veranderen",
+  "quizblock.accion.dificultad": "de moeilijkheidsgraad te veranderen",
+  "quizblock.accion.teletransporte": "te teleporteren",
+  "quizblock.accion.criaturas": "wezens op te roepen",
+  "quizblock.accion.matar": "met een commando te doden",
+  "quizblock.accion.ventajas": "zichzelf voordelen te geven",
+  "quizblock.accion.clima": "de tijd of het weer te veranderen",
+  "quizblock.accion.reglas": "de spelregels te veranderen",
+  "quizblock.accion.mundo": "de wereld met commando's aan te passen",
+  "quizblock.accion.secretos": "de geheimen van de wereld te ontdekken",
+  "quizblock.accion.comando": "het commando /%s te gebruiken"
+}

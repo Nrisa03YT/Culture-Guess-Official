@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s ניסה %2$s. איזה רמאי!",
+  "quizblock.accion.objetos": "לתת לעצמו חפצים",
+  "quizblock.accion.modo": "לשנות את מצב המשחק",
+  "quizblock.accion.dificultad": "לשנות את רמת הקושי",
+  "quizblock.accion.teletransporte": "להשתגר",
+  "quizblock.accion.criaturas": "לזמן יצורים",
+  "quizblock.accion.matar": "להרוג בעזרת פקודה",
+  "quizblock.accion.ventajas": "לתת לעצמו יתרונות",
+  "quizblock.accion.clima": "לשנות את השעה או את מזג האוויר",
+  "quizblock.accion.reglas": "לשנות את חוקי המשחק",
+  "quizblock.accion.mundo": "לשנות את העולם בפקודות",
+  "quizblock.accion.secretos": "לגלות את סודות העולם",
+  "quizblock.accion.comando": "להשתמש בפקודה /%s"
+}

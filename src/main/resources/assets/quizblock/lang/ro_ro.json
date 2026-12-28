@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s a încercat să %2$s. Ce trișor!",
+  "quizblock.accion.objetos": "își dea obiecte",
+  "quizblock.accion.modo": "schimbe modul de joc",
+  "quizblock.accion.dificultad": "schimbe dificultatea",
+  "quizblock.accion.teletransporte": "se teleporteze",
+  "quizblock.accion.criaturas": "invoce creaturi",
+  "quizblock.accion.matar": "ucidă cu o comandă",
+  "quizblock.accion.ventajas": "își dea avantaje",
+  "quizblock.accion.clima": "schimbe ora sau vremea",
+  "quizblock.accion.reglas": "schimbe regulile jocului",
+  "quizblock.accion.mundo": "modifice lumea cu comenzi",
+  "quizblock.accion.secretos": "descopere secretele lumii",
+  "quizblock.accion.comando": "folosească comanda /%s"
+}

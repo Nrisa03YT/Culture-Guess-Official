@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s ha intentat %2$s. Quin trampós!",
+  "quizblock.accion.objetos": "donar-se objectes",
+  "quizblock.accion.modo": "canviar el mode de joc",
+  "quizblock.accion.dificultad": "canviar la dificultat",
+  "quizblock.accion.teletransporte": "teletransportar-se",
+  "quizblock.accion.criaturas": "invocar criatures",
+  "quizblock.accion.matar": "matar amb una ordre",
+  "quizblock.accion.ventajas": "donar-se avantatges",
+  "quizblock.accion.clima": "canviar l'hora o el temps",
+  "quizblock.accion.reglas": "canviar les regles del joc",
+  "quizblock.accion.mundo": "modificar el món amb ordres",
+  "quizblock.accion.secretos": "descobrir els secrets del món",
+  "quizblock.accion.comando": "fer servir l'ordre /%s"
+}

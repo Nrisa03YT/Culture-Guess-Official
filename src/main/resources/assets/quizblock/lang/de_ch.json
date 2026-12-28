@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s hat versucht, %2$s. So ein Schummler!",
+  "quizblock.accion.objetos": "sich Gegenstände zu geben",
+  "quizblock.accion.modo": "den Spielmodus zu wechseln",
+  "quizblock.accion.dificultad": "den Schwierigkeitsgrad zu ändern",
+  "quizblock.accion.teletransporte": "sich zu teleportieren",
+  "quizblock.accion.criaturas": "Kreaturen zu beschwören",
+  "quizblock.accion.matar": "mit einem Befehl zu töten",
+  "quizblock.accion.ventajas": "sich Vorteile zu verschaffen",
+  "quizblock.accion.clima": "die Zeit oder das Wetter zu ändern",
+  "quizblock.accion.reglas": "die Spielregeln zu ändern",
+  "quizblock.accion.mundo": "die Welt mit Befehlen zu verändern",
+  "quizblock.accion.secretos": "die Geheimnisse der Welt aufzudecken",
+  "quizblock.accion.comando": "den Befehl /%s zu benutzen"
+}

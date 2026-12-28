@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s tentou %2$s. Vaia tramposo!",
+  "quizblock.accion.objetos": "darse obxectos",
+  "quizblock.accion.modo": "cambiar de modo de xogo",
+  "quizblock.accion.dificultad": "cambiar a dificultade",
+  "quizblock.accion.teletransporte": "teletransportarse",
+  "quizblock.accion.criaturas": "invocar criaturas",
+  "quizblock.accion.matar": "matar cun comando",
+  "quizblock.accion.ventajas": "darse vantaxes",
+  "quizblock.accion.clima": "cambiar a hora ou o tempo",
+  "quizblock.accion.reglas": "cambiar as regras do xogo",
+  "quizblock.accion.mundo": "modificar o mundo con comandos",
+  "quizblock.accion.secretos": "descubrir os segredos do mundo",
+  "quizblock.accion.comando": "usar o comando /%s"
+}

@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s намагається %2$s. Ото шахрай!",
+  "quizblock.accion.objetos": "видати собі предмети",
+  "quizblock.accion.modo": "змінити режим гри",
+  "quizblock.accion.dificultad": "змінити складність",
+  "quizblock.accion.teletransporte": "телепортуватися",
+  "quizblock.accion.criaturas": "прикликати істот",
+  "quizblock.accion.matar": "вбити командою",
+  "quizblock.accion.ventajas": "отримати перевагу",
+  "quizblock.accion.clima": "змінити час або погоду",
+  "quizblock.accion.reglas": "змінити правила гри",
+  "quizblock.accion.mundo": "змінити світ командами",
+  "quizblock.accion.secretos": "дізнатися таємниці світу",
+  "quizblock.accion.comando": "використати команду /%s"
+}
