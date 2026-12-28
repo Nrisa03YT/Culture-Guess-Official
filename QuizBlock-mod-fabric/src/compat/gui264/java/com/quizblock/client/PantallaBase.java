@@ -1,0 +1,34 @@
+package com.quizblock.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+public abstract class PantallaBase extends Screen {
+    protected PantallaBase(Component titulo) {
+        super(titulo);
+    }
+
+    public static void mostrar(Screen pantalla) {
+        Minecraft.getInstance().gui.setScreen(pantalla);
+    }
+
+    protected abstract void pintar(Pincel pincel, int ratonX, int ratonY);
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
+        pintar(new Pincel() {
+            @Override
+            public void rect(int x1, int y1, int x2, int y2, int color) {
+                g.fill(x1, y1, x2, y2, color);
+            }
+
+            @Override
+            public void texto(String texto, int centroX, int y, int color) {
+                g.centeredText(PantallaBase.this.font, texto, centroX, y, color);
+            }
+        }, g.mouseX(), g.mouseY());
+    }
+}
