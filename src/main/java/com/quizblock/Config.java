@@ -20,6 +20,9 @@ public class Config {
     public int minutosNormal = 5;
     public int minutosDificil = 7;
     public int corazonesPorFallo = 1;
+    /** Nombre del jugador que puede pulsar "Jugar"; vacio = el primero que entre */
+    public String anfitrion = "";
+    public int segundosVotacion = 30;
     public boolean preguntarEnBloquesInstantaneos = true;
     public boolean preguntarEnCreativo = false;
     public Map<String, String> dificultadPorBloque = new HashMap<>();
@@ -34,6 +37,10 @@ public class Config {
         return Math.max(3, s);
     }
 
+    public int segundosVotacion() {
+        return Math.max(5, segundosVotacion);
+    }
+
     /** 0 = facil, 1 = normal, 2 = dificil */
     public int minutos(int modo) {
         return Math.max(1, modo == 0 ? minutosFacil : modo == 1 ? minutosNormal : minutosDificil);
@@ -46,6 +53,7 @@ public class Config {
             if (Files.exists(archivo)) {
                 Config c = gson.fromJson(Files.readString(archivo, StandardCharsets.UTF_8), Config.class);
                 if (c != null) {
+                    if (c.anfitrion == null) c.anfitrion = "";
                     if (c.dificultadPorBloque == null) c.dificultadPorBloque = new HashMap<>();
                     // Reescribe el archivo para que aparezcan las opciones nuevas
                     Files.writeString(archivo, gson.toJson(c), StandardCharsets.UTF_8);

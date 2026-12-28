@@ -31,7 +31,7 @@ import net.minecraft.world.level.storage.LevelResource;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -50,7 +50,11 @@ public class QuizBlock implements ModInitializer {
     private record Pendiente(ServerLevel nivel, BlockPos pos, Block bloque, int correcta, long limite) {}
 
     private final Map<UUID, Pendiente> pendientes = new HashMap<>();
-    private final Set<UUID> conMod = new HashSet<>();
+    // El orden de llegada decide quien es el anfitrion de la sala
+    private final Set<UUID> conMod = new LinkedHashSet<>();
+    private final Map<UUID, Integer> votos = new HashMap<>();
+    private boolean votando;
+    private int ticksVoto;
     private final Eliminador eliminador = new Eliminador();
     private final Gson gson = new Gson();
     private final Random azar = new Random();
@@ -83,6 +87,8 @@ public class QuizBlock implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             pendientes.clear();
             conMod.clear();
+            votos.clear();
+            votando = false;
             eliminador.reiniciar();
             datos = null;
             AntiTrampas.detener();
@@ -91,6 +97,7 @@ public class QuizBlock implements ModInitializer {
             UUID id = handler.player.getUUID();
             server.execute(() -> {
                 conMod.remove(id);
+                votos.remove(id);
                 Pendiente q = pendientes.remove(id);
                 if (q != null) fallar(server, id, q);
                 if (datos != null) datos.guardar();
@@ -112,7 +119,7 @@ public class QuizBlock implements ModInitializer {
                 ServerPlayer p = ctx.getSource().getPlayer();
                 if (p != null) {
                     conMod.add(p.getUUID());
-                    if (datos != null && datos.modo == null) pedirModo(p);
+                    if (datos != null && datos.modo == null) enviarSala(ctx.getSource().getServer(), p);
                 }
                 return 1;
             }));
@@ -124,14 +131,21 @@ public class QuizBlock implements ModInitializer {
                     return 1;
                 }));
             }
+            raiz.then(Commands.literal("jugar").executes(ctx -> {
+                ServerPlayer p = ctx.getSource().getPlayer();
+                if (p != null) empezarVotacion(ctx.getSource().getServer(), p);
+                return 1;
+            }));
             raiz.then(Commands.literal("modo_bloques").executes(ctx -> {
-                elegirModo(ctx.getSource().getServer(), DatosMundo.BLOQUES, 0);
+                ServerPlayer p = ctx.getSource().getPlayer();
+                if (p != null) votar(ctx.getSource().getServer(), p, 0);
                 return 1;
             }));
             for (int i = 0; i < 3; i++) {
-                final int dificultad = i;
+                final int opcion = i + 1;
                 raiz.then(Commands.literal("modo_corazon" + i).executes(ctx -> {
-                    elegirModo(ctx.getSource().getServer(), DatosMundo.CORAZON, dificultad);
+                    ServerPlayer p = ctx.getSource().getPlayer();
+                    if (p != null) votar(ctx.getSource().getServer(), p, opcion);
                     return 1;
                 }));
             }
@@ -139,28 +153,108 @@ public class QuizBlock implements ModInitializer {
         });
     }
 
-    private void pedirModo(ServerPlayer p) {
+    /** El anfitrion es el de config/quizblock.json si esta conectado; si no, el primero que entro. */
+    private UUID anfitrion(MinecraftServer server) {
+        UUID primero = null;
+        for (UUID id : conMod) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p == null) continue;
+            if (p.getName().getString().equalsIgnoreCase(config.anfitrion.strip())) return id;
+            if (primero == null) primero = id;
+        }
+        return primero;
+    }
+
+    /** Manda a un jugador la sala de espera o la votacion, segun la fase. */
+    private void enviarSala(MinecraftServer server, ServerPlayer p) {
         JsonObject m = new JsonObject();
-        m.addProperty("t", "m");
-        m.add("min", gson.toJsonTree(new int[] {config.minutos(0), config.minutos(1), config.minutos(2)}));
+        if (votando) {
+            int[] cuenta = new int[4];
+            votos.values().forEach(v -> cuenta[v]++);
+            m.addProperty("t", "m");
+            m.add("min", gson.toJsonTree(new int[] {config.minutos(0), config.minutos(1), config.minutos(2)}));
+            m.addProperty("s", (ticksVoto + 19) / 20);
+            m.addProperty("dur", config.segundosVotacion());
+            m.addProperty("total", conMod.size());
+            m.add("v", gson.toJsonTree(cuenta));
+            m.addProperty("yo", votos.getOrDefault(p.getUUID(), -1));
+        } else {
+            UUID jefe = anfitrion(server);
+            List<String> nombres = new ArrayList<>();
+            String nombreJefe = "";
+            for (UUID id : conMod) {
+                ServerPlayer otro = server.getPlayerList().getPlayer(id);
+                if (otro == null) continue;
+                nombres.add(otro.getName().getString());
+                if (id.equals(jefe)) nombreJefe = otro.getName().getString();
+            }
+            m.addProperty("t", "e");
+            m.add("j", gson.toJsonTree(nombres));
+            m.addProperty("jefe", nombreJefe);
+            m.addProperty("puede", p.getUUID().equals(jefe));
+        }
         enviar(p, m);
     }
 
-    /** El modo se elige una sola vez por mundo. */
-    private void elegirModo(MinecraftServer server, String modo, int dificultad) {
-        if (datos == null || datos.modo != null) return;
-        datos.modo = modo;
-        datos.dificultadCorazon = dificultad;
+    private void actualizarSala(MinecraftServer server) {
+        for (UUID id : conMod) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null) enviarSala(server, p);
+        }
+    }
+
+    private void empezarVotacion(MinecraftServer server, ServerPlayer p) {
+        if (datos == null || datos.modo != null || votando || !p.getUUID().equals(anfitrion(server))) return;
+        votando = true;
+        votos.clear();
+        ticksVoto = config.segundosVotacion() * 20;
+        anunciar(server, "\u00a7e\u00a1Comienza la votaci\u00f3n del modo de juego!");
+        actualizarSala(server);
+    }
+
+    private void votar(MinecraftServer server, ServerPlayer p, int opcion) {
+        if (datos == null || datos.modo != null || !votando || !conMod.contains(p.getUUID())) return;
+        votos.put(p.getUUID(), opcion);
+        if (votos.keySet().containsAll(conMod)) cerrarVotacion(server);
+        else actualizarSala(server);
+    }
+
+    /** El modo se decide una sola vez por mundo. */
+    private void cerrarVotacion(MinecraftServer server) {
+        Votacion.Resultado r = Votacion.contar(votos.values(), azar);
+        votando = false;
+        votos.clear();
+        datos.modo = r.corazon() ? DatosMundo.CORAZON : DatosMundo.BLOQUES;
+        datos.dificultadCorazon = r.dificultad();
         datos.guardar();
-        String nombre = modo.equals(DatosMundo.BLOQUES)
-                ? "Block Unlock"
-                : "Heart Risk (" + new String[] {"F\u00e1cil", "Normal", "Dif\u00edcil"}[dificultad] + ")";
-        anunciar(server, "\u00a7eModo de juego: \u00a7f" + nombre);
+
+        String nombre = r.corazon()
+                ? "Heart Risk (" + new String[] {"F\u00e1cil", "Normal", "Dif\u00edcil"}[r.dificultad()] + ")"
+                : "Block Unlock";
+        anunciar(server, "\u00a7eVotos: \u00a7fBlock Unlock " + r.paraBloques() + " - Heart Risk " + r.paraCorazon());
+        anunciar(server, "\u00a7eModo de juego: \u00a7f" + nombre
+                + (r.empate() ? " \u00a77(empate, elegido al azar)" : ""));
         JsonObject m = new JsonObject();
         m.addProperty("t", "mx");
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (conMod.contains(p.getUUID())) enviar(p, m);
         }
+    }
+
+    private void tickSala(MinecraftServer server) {
+        if (conMod.isEmpty()) {
+            votando = false;
+            votos.clear();
+            return;
+        }
+        if (votando) {
+            ticksVoto--;
+            if (ticksVoto <= 0 || votos.keySet().containsAll(conMod)) {
+                cerrarVotacion(server);
+                return;
+            }
+        }
+        if (contador % 10 == 0) actualizarSala(server);
     }
 
     private boolean antesDeRomper(Level world, Player player, BlockPos pos, BlockState state) {
@@ -174,10 +268,7 @@ public class QuizBlock implements ModInitializer {
             p.sendSystemMessage(Component.literal("\u00a7cNecesitas tener QuizBlock instalado para romper bloques."));
             return false;
         }
-        if (datos.modo == null) {
-            pedirModo(p);
-            return false;
-        }
+        if (datos.modo == null) return false;
 
         Block bloque = state.getBlock();
         String idBloque = String.valueOf(BuiltInRegistries.BLOCK.getKey(bloque));
@@ -267,13 +358,12 @@ public class QuizBlock implements ModInitializer {
 
         contador++;
         if (contador % 5 == 0) AntiTrampas.vigilar(server, datos);
+        if (datos.modo == null) {
+            tickSala(server);
+            return;
+        }
         for (ServerPlayer p : new ArrayList<>(server.getPlayerList().getPlayers())) {
-            if (!conMod.contains(p.getUUID())) continue;
-            if (datos.modo == null) {
-                if (contador % 40 == 0) pedirModo(p);
-            } else if (DatosMundo.CORAZON.equals(datos.modo)) {
-                tickCorazon(server, p);
-            }
+            if (conMod.contains(p.getUUID()) && DatosMundo.CORAZON.equals(datos.modo)) tickCorazon(server, p);
         }
         if (contador % 600 == 0 && DatosMundo.CORAZON.equals(datos.modo)) datos.guardar();
     }

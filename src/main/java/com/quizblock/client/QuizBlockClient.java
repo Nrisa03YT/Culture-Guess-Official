@@ -12,7 +12,8 @@ import net.minecraft.network.chat.Component;
 
 public class QuizBlockClient implements ClientModInitializer {
     private PantallaQuiz actual;
-    private PantallaModo selector;
+    /** Ticks sin ninguna pantalla abierta: da tiempo a pulsar Esc otra vez para salir */
+    private int sinPantalla = 100;
     private Object saludada;
 
     @Override
@@ -21,10 +22,11 @@ public class QuizBlockClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             var pantalla = PantallaBase.actual();
             if (pantalla != null) CandadoCreacion.aplicar(pantalla);
+            sinPantalla = pantalla != null ? 0 : Math.min(100, sinPantalla + 1);
             if (mc.player == null) {
                 saludada = null;
                 actual = null;
-                selector = null;
+                sinPantalla = 100;
             } else if (mc.player.connection != saludada) {
                 saludada = mc.player.connection;
                 mc.player.connection.sendCommand("quizblock hola");
@@ -41,17 +43,35 @@ public class QuizBlockClient implements ClientModInitializer {
 
     private void procesar(JsonObject m) {
         switch (m.get("t").getAsString()) {
+            case "e" -> {
+                JsonArray j = m.getAsJsonArray("j");
+                Sala.jugadores = new String[j.size()];
+                for (int i = 0; i < j.size(); i++) Sala.jugadores[i] = j.get(i).getAsString();
+                Sala.anfitrion = m.get("jefe").getAsString();
+                Sala.puedeJugar = m.get("puede").getAsBoolean();
+                var abierta = PantallaBase.actual();
+                if (abierta instanceof PantallaEspera) return;
+                // No tapa otras pantallas (pausa, chat...); el servidor insiste cada medio segundo
+                if (abierta instanceof PantallaModo || (abierta == null && sinPantalla >= 40)) {
+                    PantallaBase.mostrar(new PantallaEspera());
+                }
+            }
             case "m" -> {
-                // No tapa otras pantallas; el servidor lo vuelve a pedir en unos segundos
-                if (PantallaBase.hayPantalla()) return;
-                JsonArray a = m.getAsJsonArray("min");
-                selector = new PantallaModo(
-                        new int[] {a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt()}, false);
-                PantallaBase.mostrar(selector);
+                for (int i = 0; i < 3; i++) Sala.minutos[i] = m.getAsJsonArray("min").get(i).getAsInt();
+                for (int i = 0; i < 4; i++) Sala.votos[i] = m.getAsJsonArray("v").get(i).getAsInt();
+                Sala.segundos = m.get("s").getAsInt();
+                Sala.duracion = m.get("dur").getAsInt();
+                Sala.total = m.get("total").getAsInt();
+                Sala.miVoto = m.get("yo").getAsInt();
+                var abierta = PantallaBase.actual();
+                if (abierta instanceof PantallaModo) return;
+                if (abierta instanceof PantallaEspera || (abierta == null && sinPantalla >= 40)) {
+                    PantallaBase.mostrar(new PantallaModo(false));
+                }
             }
             case "mx" -> {
-                if (selector != null) selector.cerrarPorEleccion();
-                selector = null;
+                var abierta = PantallaBase.actual();
+                if (abierta instanceof PantallaModo || abierta instanceof PantallaEspera) PantallaBase.mostrar(null);
             }
             case "q" -> {
                 JsonArray o = m.getAsJsonArray("o");
