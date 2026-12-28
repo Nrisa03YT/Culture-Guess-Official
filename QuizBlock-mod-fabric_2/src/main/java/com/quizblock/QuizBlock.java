@@ -1,0 +1,347 @@
+package com.quizblock;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.LevelResource;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Logica del servidor. Habla con el cliente solo con mensajes de sistema (ida)
+ * y comandos (vuelta), que se mantienen iguales entre versiones.
+ */
+public class QuizBlock implements ModInitializer {
+    public static final String PREFIJO = "QZB|";
+    private static final int CORAZONES = 10;
+
+    /** bloque es null en las preguntas de Heart Risk */
+    private record Pendiente(ServerLevel nivel, BlockPos pos, Block bloque, int correcta, long limite) {}
+
+    private final Map<UUID, Pendiente> pendientes = new HashMap<>();
+    private final Set<UUID> conMod = new HashSet<>();
+    private final Eliminador eliminador = new Eliminador();
+    private final Gson gson = new Gson();
+    private final Random azar = new Random();
+    private Config config;
+    private Preguntas preguntas;
+    private DatosMundo datos;
+    private UUID autorizado;
+    private int contador;
+
+    @Override
+    public void onInitialize() {
+        Path carpeta = FabricLoader.getInstance().getConfigDir();
+        config = Config.cargar(carpeta);
+        preguntas = Preguntas.cargar(carpeta);
+
+        PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) ->
+                antesDeRomper(world, player, pos, state));
+
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            eliminador.cargar(server);
+            datos = DatosMundo.cargar(server.getWorldPath(LevelResource.ROOT));
+        });
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            // Salir del mundo con una pregunta abierta cuenta como fallo
+            pendientes.forEach((id, q) -> fallar(server, id, q));
+            pendientes.clear();
+            if (datos != null) datos.guardar();
+        });
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            pendientes.clear();
+            conMod.clear();
+            eliminador.reiniciar();
+            datos = null;
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            UUID id = handler.player.getUUID();
+            server.execute(() -> {
+                conMod.remove(id);
+                Pendiente q = pendientes.remove(id);
+                if (q != null) fallar(server, id, q);
+                if (datos != null) datos.guardar();
+            });
+        });
+
+        // Sin dano mientras respondes o eliges modo de juego
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entidad, fuente, cantidad) -> {
+            UUID id = entidad.getUUID();
+            if (pendientes.containsKey(id)) return false;
+            return datos == null || datos.modo != null || !conMod.contains(id);
+        });
+
+        ServerTickEvents.END_SERVER_TICK.register(this::tick);
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, registros, entorno) -> {
+            LiteralArgumentBuilder<CommandSourceStack> raiz = Commands.literal("quizblock");
+            raiz.then(Commands.literal("hola").executes(ctx -> {
+                ServerPlayer p = ctx.getSource().getPlayer();
+                if (p != null) {
+                    conMod.add(p.getUUID());
+                    if (datos != null && datos.modo == null) pedirModo(p);
+                }
+                return 1;
+            }));
+            for (int i = 0; i < 4; i++) {
+                final int opcion = i;
+                raiz.then(Commands.literal("r" + i).executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayer();
+                    if (p != null) responder(ctx.getSource().getServer(), p, opcion);
+                    return 1;
+                }));
+            }
+            raiz.then(Commands.literal("modo_bloques").executes(ctx -> {
+                elegirModo(ctx.getSource().getServer(), DatosMundo.BLOQUES, 0);
+                return 1;
+            }));
+            for (int i = 0; i < 3; i++) {
+                final int dificultad = i;
+                raiz.then(Commands.literal("modo_corazon" + i).executes(ctx -> {
+                    elegirModo(ctx.getSource().getServer(), DatosMundo.CORAZON, dificultad);
+                    return 1;
+                }));
+            }
+            dispatcher.register(raiz);
+        });
+    }
+
+    private void pedirModo(ServerPlayer p) {
+        JsonObject m = new JsonObject();
+        m.addProperty("t", "m");
+        m.add("min", gson.toJsonTree(new int[] {config.minutos(0), config.minutos(1), config.minutos(2)}));
+        enviar(p, m);
+    }
+
+    /** El modo se elige una sola vez por mundo. */
+    private void elegirModo(MinecraftServer server, String modo, int dificultad) {
+        if (datos == null || datos.modo != null) return;
+        datos.modo = modo;
+        datos.dificultadCorazon = dificultad;
+        datos.guardar();
+        String nombre = modo.equals(DatosMundo.BLOQUES)
+                ? "Block Unlock"
+                : "Heart Risk (" + new String[] {"F\u00e1cil", "Normal", "Dif\u00edcil"}[dificultad] + ")";
+        anunciar(server, "\u00a7eModo de juego: \u00a7f" + nombre);
+        JsonObject m = new JsonObject();
+        m.addProperty("t", "mx");
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (conMod.contains(p.getUUID())) enviar(p, m);
+        }
+    }
+
+    private boolean antesDeRomper(Level world, Player player, BlockPos pos, BlockState state) {
+        if (!(world instanceof ServerLevel nivel) || !(player instanceof ServerPlayer p)) return true;
+        if (datos == null || DatosMundo.CORAZON.equals(datos.modo)) return true;
+        UUID id = p.getUUID();
+        if (id.equals(autorizado)) return true;
+        if (p.isCreative() && !config.preguntarEnCreativo) return true;
+        if (pendientes.containsKey(id)) return false;
+        if (!conMod.contains(id)) {
+            p.sendSystemMessage(Component.literal("\u00a7cNecesitas tener QuizBlock instalado para romper bloques."));
+            return false;
+        }
+        if (datos.modo == null) {
+            pedirModo(p);
+            return false;
+        }
+
+        Block bloque = state.getBlock();
+        String idBloque = String.valueOf(BuiltInRegistries.BLOCK.getKey(bloque));
+        if (datos.desbloqueados.contains(idBloque) || eliminador.estaEliminado(bloque)) return true;
+        if (!config.preguntarEnBloquesInstantaneos && state.getDestroySpeed(nivel, pos) == 0.0F) return true;
+
+        Dificultad dificultad = Dificultad.de(idBloque, config.dificultadPorBloque);
+        preguntar(p, dificultad, nivel, pos.immutable(), bloque);
+        return false;
+    }
+
+    private void preguntar(ServerPlayer p, Dificultad dificultad, ServerLevel nivel, BlockPos pos, Block bloque) {
+        Preguntas.Mostrada pregunta = preguntas.siguiente(dificultad);
+        int segundos = config.segundos(dificultad);
+        // Medio segundo de margen para la red
+        long limite = System.nanoTime() + segundos * 1_000_000_000L + 500_000_000L;
+        pendientes.put(p.getUUID(), new Pendiente(nivel, pos, bloque, pregunta.correcta(), limite));
+
+        JsonObject m = new JsonObject();
+        m.addProperty("t", "q");
+        m.addProperty("bloque", bloque == null ? "" : bloque.getDescriptionId());
+        m.addProperty("md", datos.dificultadCorazon);
+        m.addProperty("vidas", Math.max(1, config.corazonesPorFallo));
+        m.addProperty("dif", dificultad.ordinal());
+        m.addProperty("p", pregunta.texto());
+        m.add("o", gson.toJsonTree(pregunta.opciones()));
+        m.addProperty("s", segundos);
+        enviar(p, m);
+    }
+
+    private void responder(MinecraftServer server, ServerPlayer p, int opcion) {
+        Pendiente q = pendientes.remove(p.getUUID());
+        if (q == null) return;
+        boolean acierto = System.nanoTime() <= q.limite() && opcion == q.correcta();
+        enviarResultado(p, opcion, q.correcta(), acierto);
+        if (!acierto) {
+            fallar(server, p.getUUID(), q);
+        } else if (q.bloque() != null) {
+            desbloquear(server, q.bloque());
+            if (p.level() == q.nivel() && q.nivel().getBlockState(q.pos()).getBlock() == q.bloque()) {
+                autorizado = p.getUUID();
+                try {
+                    p.gameMode.destroyBlock(q.pos());
+                } finally {
+                    autorizado = null;
+                }
+            }
+        }
+    }
+
+    private void desbloquear(MinecraftServer server, Block bloque) {
+        if (eliminador.estaEliminado(bloque)) return;
+        String id = String.valueOf(BuiltInRegistries.BLOCK.getKey(bloque));
+        datos.desbloqueados.addAll(Eliminador.relacionados(id));
+        datos.guardar();
+        server.getPlayerList().broadcastSystemMessage(Component.literal("\u00a7a\u2714 ")
+                .append(bloque.getName())
+                .append(Component.literal("\u00a7a desbloqueado para siempre.")), false);
+    }
+
+    private void fallar(MinecraftServer server, UUID id, Pendiente q) {
+        if (datos == null) return;
+        if (q.bloque() != null) {
+            String idBloque = String.valueOf(BuiltInRegistries.BLOCK.getKey(q.bloque()));
+            // Si otro jugador ya lo desbloqueo, no se elimina
+            if (!datos.desbloqueados.contains(idBloque)) eliminar(server, q.bloque());
+        } else {
+            datos.jugador(id.toString()).perdidos += Math.max(1, config.corazonesPorFallo);
+            datos.guardar();
+        }
+    }
+
+    private void tick(MinecraftServer server) {
+        long ahora = System.nanoTime();
+        List<UUID> vencidas = new ArrayList<>();
+        pendientes.forEach((id, q) -> {
+            if (ahora > q.limite()) vencidas.add(id);
+        });
+        for (UUID id : vencidas) {
+            Pendiente q = pendientes.remove(id);
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null) enviarResultado(p, -1, q.correcta(), false);
+            fallar(server, id, q);
+        }
+        eliminador.tick(server);
+        if (datos == null) return;
+
+        contador++;
+        for (ServerPlayer p : new ArrayList<>(server.getPlayerList().getPlayers())) {
+            if (!conMod.contains(p.getUUID())) continue;
+            if (datos.modo == null) {
+                if (contador % 40 == 0) pedirModo(p);
+            } else if (DatosMundo.CORAZON.equals(datos.modo)) {
+                tickCorazon(server, p);
+            }
+        }
+        if (contador % 600 == 0 && DatosMundo.CORAZON.equals(datos.modo)) datos.guardar();
+    }
+
+    private void tickCorazon(MinecraftServer server, ServerPlayer p) {
+        if (!p.isAlive()) return;
+        DatosMundo.Jugador j = datos.jugador(p.getUUID().toString());
+        aplicarCorazones(server, p, j);
+        if (!p.isAlive() || p.isSpectator() || p.isSleeping() || (p.isCreative() && !config.preguntarEnCreativo)) return;
+        if (pendientes.containsKey(p.getUUID())) return;
+
+        // El tiempo solo corre mientras juegas y se guarda al salir
+        int intervalo = config.minutos(datos.dificultadCorazon) * 60 * 20;
+        if (j.ticks <= 0 || j.ticks > intervalo) j.ticks = intervalo;
+        j.ticks--;
+        if (j.ticks == 200) {
+            p.connection.send(new ClientboundSystemChatPacket(
+                    Component.literal("\u00a7ePregunta de Heart Risk en 10 segundos..."), true));
+        }
+        if (j.ticks <= 0) {
+            j.ticks = intervalo;
+            Dificultad d = switch (datos.dificultadCorazon) {
+                case 0 -> Dificultad.FACIL;
+                case 1 -> Dificultad.INTERMEDIO;
+                default -> azar.nextBoolean() ? Dificultad.DIFICIL : Dificultad.MUY_DIFICIL;
+            };
+            preguntar(p, d, (ServerLevel) p.level(), BlockPos.ZERO, null);
+        }
+    }
+
+    /** Ajusta la vida maxima. Al perder el ultimo corazon mueres y vuelves a tener los diez. */
+    private void aplicarCorazones(MinecraftServer server, ServerPlayer p, DatosMundo.Jugador j) {
+        boolean sinCorazones = j.perdidos >= CORAZONES;
+        if (sinCorazones) j.perdidos = 0;
+        double maximo = 2.0 * (CORAZONES - j.perdidos);
+        AttributeInstance vida = p.getAttribute(Attributes.MAX_HEALTH);
+        if (vida != null && vida.getBaseValue() != maximo) vida.setBaseValue(maximo);
+        if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+        if (sinCorazones) {
+            datos.guardar();
+            server.getPlayerList().broadcastSystemMessage(Component.literal("\u00a7c\u2764 ")
+                    .append(p.getName())
+                    .append(Component.literal("\u00a7c se qued\u00f3 sin corazones en Heart Risk.")), false);
+            p.setHealth(0.0F);
+            p.die(p.damageSources().genericKill());
+        }
+    }
+
+    private void eliminar(MinecraftServer server, Block bloque) {
+        if (eliminador.estaEliminado(bloque)) return;
+        eliminador.eliminar(String.valueOf(BuiltInRegistries.BLOCK.getKey(bloque)));
+        server.getPlayerList().broadcastSystemMessage(Component.literal("\u00a7c\u2716 ")
+                .append(bloque.getName())
+                .append(Component.literal("\u00a7c ha sido eliminado del mundo para siempre.")), false);
+    }
+
+    private void anunciar(MinecraftServer server, String texto) {
+        server.getPlayerList().broadcastSystemMessage(Component.literal(texto), false);
+    }
+
+    private void enviarResultado(ServerPlayer p, int elegida, int correcta, boolean acierto) {
+        JsonObject m = new JsonObject();
+        m.addProperty("t", "r");
+        m.addProperty("e", elegida);
+        m.addProperty("c", correcta);
+        m.addProperty("ok", acierto);
+        enviar(p, m);
+    }
+
+    private void enviar(ServerPlayer p, JsonObject m) {
+        // Se envia el paquete directamente para que llegue aunque el jugador tenga el chat oculto
+        p.connection.send(new ClientboundSystemChatPacket(Component.literal(PREFIJO + gson.toJson(m)), false));
+    }
+}
