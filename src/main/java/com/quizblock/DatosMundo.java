@@ -20,6 +20,7 @@ public class DatosMundo {
     public static class Jugador {
         public int perdidos;
         public int ticks;
+        public int racha;
     }
 
     public String modo;

@@ -33,16 +33,4 @@ public enum Dificultad {
         if (INTERMEDIOS.contains(nombre) || nombre.endsWith("_ore")) return INTERMEDIO;
         return FACIL;
     }
-
-    /** El mineral normal y su version de pizarra profunda se eliminan juntos. */
-    public static String[] familia(String id) {
-        int dosPuntos = id.indexOf(':');
-        String espacio = id.substring(0, dosPuntos + 1);
-        String nombre = id.substring(dosPuntos + 1);
-        if (!nombre.endsWith("_ore") || nombre.startsWith("nether_")) return new String[] {id};
-        if (nombre.startsWith("deepslate_")) {
-            return new String[] {id, espacio + nombre.substring("deepslate_".length())};
-        }
-        return new String[] {id, espacio + "deepslate_" + nombre};
-    }
 }

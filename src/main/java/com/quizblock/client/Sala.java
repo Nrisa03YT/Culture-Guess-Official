@@ -6,7 +6,7 @@ final class Sala {
     static String anfitrion = "";
     static boolean puedeJugar;
 
-    static final int[] minutos = {3, 5, 7};
+    static final int[] rachas = {5, 4, 3};
     /** 0 = Block Unlock; 1, 2 y 3 = Heart Risk facil, normal y dificil */
     static final int[] votos = new int[4];
     static int segundos = 30;

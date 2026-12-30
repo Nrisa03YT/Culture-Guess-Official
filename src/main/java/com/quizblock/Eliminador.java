@@ -78,7 +78,7 @@ public class Eliminador {
     }
 
     public void eliminar(String id) {
-        for (String parte : Dificultad.familia(id)) registrar(parte);
+        registrar(id);
         cursores.clear();
         if (archivo == null) return;
         try {
@@ -120,9 +120,8 @@ public class Eliminador {
     /** Ids de todo lo que se elimina o desbloquea junto con un bloque. */
     public static Set<String> relacionados(String id) {
         Set<String> resultado = new LinkedHashSet<>();
-        for (String parte : Dificultad.familia(id)) {
-            Block b = buscar(parte);
-            if (b == null) continue;
+        Block b = buscar(id);
+        if (b != null) {
             for (Block otro : mismoObjeto(b)) resultado.add(String.valueOf(BuiltInRegistries.BLOCK.getKey(otro)));
         }
         return resultado;

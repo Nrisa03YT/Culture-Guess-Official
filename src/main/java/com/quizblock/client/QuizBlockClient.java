@@ -57,7 +57,7 @@ public class QuizBlockClient implements ClientModInitializer {
                 }
             }
             case "m" -> {
-                for (int i = 0; i < 3; i++) Sala.minutos[i] = m.getAsJsonArray("min").get(i).getAsInt();
+                for (int i = 0; i < 3; i++) Sala.rachas[i] = m.getAsJsonArray("rachas").get(i).getAsInt();
                 for (int i = 0; i < 4; i++) Sala.votos[i] = m.getAsJsonArray("v").get(i).getAsInt();
                 Sala.segundos = m.get("s").getAsInt();
                 Sala.duracion = m.get("dur").getAsInt();
@@ -82,10 +82,16 @@ public class QuizBlockClient implements ClientModInitializer {
                         clave.isEmpty() ? "" : Component.translatable(clave).getString(),
                         m.get("md").getAsInt(), m.get("vidas").getAsInt(), m.get("dif").getAsInt(),
                         m.get("p").getAsString(), opciones, m.get("s").getAsInt());
+                if (m.has("meta")) actual.racha(m.get("racha").getAsInt(), m.get("meta").getAsInt(), false);
                 // Si tenias un cofre o el inventario abierto, se cierra bien antes de preguntar
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.player != null && PantallaBase.hayPantalla()) mc.player.closeContainer();
                 PantallaBase.mostrar(actual);
+            }
+            case "rc" -> {
+                if (actual != null) {
+                    actual.racha(m.get("racha").getAsInt(), m.get("meta").getAsInt(), m.get("rec").getAsBoolean());
+                }
             }
             case "r" -> {
                 if (actual != null) {

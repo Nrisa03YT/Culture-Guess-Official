@@ -30,7 +30,7 @@ def grupo = ofuscado ? 'gui121'
         : (mc.startsWith('26.2') || mc.startsWith('26.3')) ? 'gui262'
         : 'gui264'
 
-version = '1.3.0'
+version = '1.4.1'
 base {
     archivesName = "quizblock-mc${mc}"
     libsDirectory = layout.projectDirectory.dir('salida')

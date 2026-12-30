@@ -16,9 +16,13 @@ public class Config {
     public int segundosIntermedio = 13;
     public int segundosDificil = 16;
     public int segundosMuyDificil = 20;
-    public int minutosFacil = 3;
-    public int minutosNormal = 5;
-    public int minutosDificil = 7;
+    /** Heart Risk: tras cada pregunta pasa como minimo la espera y como maximo estos minutos */
+    public int minutosMaximos = 4;
+    public int segundosDeEspera = 60;
+    /** Aciertos seguidos para recuperar un corazon */
+    public int rachaFacil = 5;
+    public int rachaNormal = 4;
+    public int rachaDificil = 3;
     public int corazonesPorFallo = 1;
     /** Nombre del jugador que puede pulsar "Jugar"; vacio = el primero que entre */
     public String anfitrion = "";
@@ -42,8 +46,16 @@ public class Config {
     }
 
     /** 0 = facil, 1 = normal, 2 = dificil */
-    public int minutos(int modo) {
-        return Math.max(1, modo == 0 ? minutosFacil : modo == 1 ? minutosNormal : minutosDificil);
+    public int racha(int modo) {
+        return Math.max(1, modo == 0 ? rachaFacil : modo == 1 ? rachaNormal : rachaDificil);
+    }
+
+    public int esperaTicks() {
+        return Math.max(5, segundosDeEspera) * 20;
+    }
+
+    public int maximoTicks() {
+        return Math.max(esperaTicks(), minutosMaximos * 60 * 20);
     }
 
     public static Config cargar(Path carpeta) {

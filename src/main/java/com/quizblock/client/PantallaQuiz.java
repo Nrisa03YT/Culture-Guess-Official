@@ -31,6 +31,10 @@ public class PantallaQuiz extends PantallaBase {
     private boolean acierto;
     private long cerrarEn;
     private long respondida;
+    /** Racha de Heart Risk; meta 0 = no hay corazones que recuperar */
+    private int racha;
+    private int meta;
+    private boolean recupera;
 
     public PantallaQuiz(String bloque, int modo, int vidas, int dificultad, String pregunta,
                         String[] opciones, int segundos) {
@@ -76,12 +80,18 @@ public class PantallaQuiz extends PantallaBase {
         if (mc.player != null) mc.player.connection.sendCommand("quizblock r" + i);
     }
 
+    public void racha(int racha, int meta, boolean recupera) {
+        this.racha = racha;
+        this.meta = meta;
+        this.recupera = recupera;
+    }
+
     public void resultado(int elegida, int correcta, boolean acierto) {
         this.elegida = elegida;
         this.correcta = correcta;
         this.acierto = acierto;
         this.terminado = true;
-        this.cerrarEn = System.currentTimeMillis() + (acierto ? 1200 : 3500);
+        this.cerrarEn = System.currentTimeMillis() + (!acierto ? 3500 : meta > 0 || recupera ? 2200 : 1200);
     }
 
     @Override
@@ -111,6 +121,7 @@ public class PantallaQuiz extends PantallaBase {
 
         // Arriba: la pregunta
         String cabecera = corazon ? "Heart Risk - " + MODOS[modo] : bloque + " - " + NOMBRES[dificultad];
+        if (corazon && meta > 0 && !recupera) cabecera += " - Racha " + racha + "/" + meta;
         p.texto(cabecera, cx, y, corazon ? 0xFFFF5555 : COLORES[dificultad]);
         Estilo.panel(p, izquierda, y + 13, derecha, y + 64);
         List<String> lineas = Estilo.partir(this.font, pregunta, derecha - izquierda - 16);
@@ -153,7 +164,12 @@ public class PantallaQuiz extends PantallaBase {
     }
 
     private String aviso(boolean corazon) {
-        if (acierto) return corazon ? "\u00a1Correcto! Conservas tus corazones." : "\u00a1Correcto! Bloque desbloqueado.";
+        if (acierto) {
+            if (!corazon) return "\u00a1Correcto! Bloque desbloqueado.";
+            if (recupera) return "\u00a1Correcto! Recuperas un coraz\u00f3n.";
+            if (meta > 0) return "\u00a1Correcto! Racha " + racha + " de " + meta + ".";
+            return "\u00a1Correcto! Conservas tus corazones.";
+        }
         String inicio = elegida < 0 || elegida == correcta ? "\u00a1Se acab\u00f3 el tiempo! " : "Incorrecto. ";
         if (!corazon) return inicio + "Adi\u00f3s, " + bloque;
         return inicio + (vidas == 1 ? "Pierdes un coraz\u00f3n." : "Pierdes " + vidas + " corazones.");

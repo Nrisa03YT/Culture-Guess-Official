@@ -44,7 +44,7 @@ public class PantallaModo extends PantallaBase {
 
     private String etiqueta(int i) {
         if (!dificultades) return i == 0 ? "Block Unlock" : "Heart Risk";
-        return i == 3 ? "Volver" : MODOS[i] + " - cada " + Sala.minutos[i] + " min";
+        return i == 3 ? "Volver" : MODOS[i] + " - racha de " + Sala.rachas[i];
     }
 
     private void pulsar(int i) {
@@ -105,7 +105,8 @@ public class PantallaModo extends PantallaBase {
             int suyos = i == 0 ? Sala.votos[0] : Sala.votos[1] + Sala.votos[2] + Sala.votos[3];
             p.texto(votos(suyos), centro, z[1] + 90, mio ? 0xFFFFFF55 : 0xFFFFFFFF);
         }
-        p.texto("Gana la mayor\u00eda. Si hay empate, se elige al azar.", cx, y + (dificultades ? 166 : 146),
-                0xFFAAAAAA);
+        p.texto(dificultades ? "Racha: aciertos seguidos para recuperar un coraz\u00f3n"
+                        : "Gana la mayor\u00eda. Si hay empate, se elige al azar.",
+                cx, y + (dificultades ? 166 : 146), 0xFFAAAAAA);
     }
 }

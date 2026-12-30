@@ -8,7 +8,9 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,10 +18,12 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -47,7 +51,8 @@ public class QuizBlock implements ModInitializer {
     private static final int CORAZONES = 10;
 
     /** bloque es null en las preguntas de Heart Risk */
-    private record Pendiente(ServerLevel nivel, BlockPos pos, Block bloque, int correcta, long limite) {}
+    private record Pendiente(ServerLevel nivel, BlockPos pos, Block bloque, Set<String> familia,
+                             int correcta, long limite) {}
 
     private final Map<UUID, Pendiente> pendientes = new HashMap<>();
     // El orden de llegada decide quien es el anfitrion de la sala
@@ -113,6 +118,12 @@ public class QuizBlock implements ModInitializer {
 
         ServerTickEvents.END_SERVER_TICK.register(this::tick);
 
+        // Mientras alguien responde, nadie mas puede usar ni golpear ese tipo de bloque
+        UseBlockCallback.EVENT.register((player, world, hand, golpe) ->
+                reservado(world, player, golpe.getBlockPos()) ? InteractionResult.FAIL : InteractionResult.PASS);
+        AttackBlockCallback.EVENT.register((player, world, hand, pos, lado) ->
+                reservado(world, player, pos) ? InteractionResult.FAIL : InteractionResult.PASS);
+
         CommandRegistrationCallback.EVENT.register((dispatcher, registros, entorno) -> {
             LiteralArgumentBuilder<CommandSourceStack> raiz = Commands.literal("quizblock");
             raiz.then(Commands.literal("hola").executes(ctx -> {
@@ -172,7 +183,7 @@ public class QuizBlock implements ModInitializer {
             int[] cuenta = new int[4];
             votos.values().forEach(v -> cuenta[v]++);
             m.addProperty("t", "m");
-            m.add("min", gson.toJsonTree(new int[] {config.minutos(0), config.minutos(1), config.minutos(2)}));
+            m.add("rachas", gson.toJsonTree(new int[] {config.racha(0), config.racha(1), config.racha(2)}));
             m.addProperty("s", (ticksVoto + 19) / 20);
             m.addProperty("dur", config.segundosVotacion());
             m.addProperty("total", conMod.size());
@@ -257,6 +268,49 @@ public class QuizBlock implements ModInitializer {
         if (contador % 10 == 0) actualizarSala(server);
     }
 
+    private static String idDe(Block bloque) {
+        return String.valueOf(BuiltInRegistries.BLOCK.getKey(bloque));
+    }
+
+    /** Otro jugador esta respondiendo por este tipo de bloque. */
+    private boolean enDisputa(String idBloque, UUID yo) {
+        for (Map.Entry<UUID, Pendiente> e : pendientes.entrySet()) {
+            if (!e.getKey().equals(yo) && e.getValue().familia().contains(idBloque)) return true;
+        }
+        return false;
+    }
+
+    private boolean reservado(Level world, Player player, BlockPos pos) {
+        if (!(world instanceof ServerLevel nivel) || !(player instanceof ServerPlayer p) || p.isSpectator()) return false;
+        if (pendientes.isEmpty() || !enDisputa(idDe(nivel.getBlockState(pos).getBlock()), p.getUUID())) return false;
+        avisarDisputas(nivel.getServer(), p);
+        return true;
+    }
+
+    /** Aviso sobre la barra de objetos: quien quiere desbloquear que. */
+    private void avisarDisputas(MinecraftServer server, ServerPlayer destino) {
+        MutableComponent aviso = null;
+        for (Map.Entry<UUID, Pendiente> e : pendientes.entrySet()) {
+            Block bloque = e.getValue().bloque();
+            if (bloque == null || e.getKey().equals(destino.getUUID())) continue;
+            ServerPlayer quien = server.getPlayerList().getPlayer(e.getKey());
+            if (quien == null) continue;
+            MutableComponent parte = Component.literal("")
+                    .append(quien.getName())
+                    .append(Component.literal("\u00a7e quiere desbloquear "))
+                    .append(bloque.getName());
+            aviso = aviso == null ? parte : aviso.append(Component.literal("\u00a77  |  ")).append(parte);
+        }
+        if (aviso != null) destino.connection.send(new ClientboundSystemChatPacket(aviso, true));
+    }
+
+    private void avisarATodos(MinecraftServer server) {
+        for (UUID id : conMod) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null) avisarDisputas(server, p);
+        }
+    }
+
     private boolean antesDeRomper(Level world, Player player, BlockPos pos, BlockState state) {
         if (!(world instanceof ServerLevel nivel) || !(player instanceof ServerPlayer p)) return true;
         if (datos == null || DatosMundo.CORAZON.equals(datos.modo)) return true;
@@ -271,7 +325,11 @@ public class QuizBlock implements ModInitializer {
         if (datos.modo == null) return false;
 
         Block bloque = state.getBlock();
-        String idBloque = String.valueOf(BuiltInRegistries.BLOCK.getKey(bloque));
+        String idBloque = idDe(bloque);
+        if (enDisputa(idBloque, id)) {
+            avisarDisputas(nivel.getServer(), p);
+            return false;
+        }
         if (datos.desbloqueados.contains(idBloque) || eliminador.estaEliminado(bloque)) return true;
         if (!config.preguntarEnBloquesInstantaneos && state.getDestroySpeed(nivel, pos) == 0.0F) return true;
 
@@ -285,7 +343,8 @@ public class QuizBlock implements ModInitializer {
         int segundos = config.segundos(dificultad);
         // Medio segundo de margen para la red
         long limite = System.nanoTime() + segundos * 1_000_000_000L + 500_000_000L;
-        pendientes.put(p.getUUID(), new Pendiente(nivel, pos, bloque, pregunta.correcta(), limite));
+        Set<String> familia = bloque == null ? Set.of() : Eliminador.relacionados(idDe(bloque));
+        pendientes.put(p.getUUID(), new Pendiente(nivel, pos, bloque, familia, pregunta.correcta(), limite));
 
         JsonObject m = new JsonObject();
         m.addProperty("t", "q");
@@ -296,13 +355,45 @@ public class QuizBlock implements ModInitializer {
         m.addProperty("p", pregunta.texto());
         m.add("o", gson.toJsonTree(pregunta.opciones()));
         m.addProperty("s", segundos);
+        if (bloque == null) {
+            DatosMundo.Jugador j = datos.jugador(p.getUUID().toString());
+            // Sin corazones perdidos no hay nada que recuperar, asi que no se muestra la racha
+            m.addProperty("racha", j.racha);
+            m.addProperty("meta", j.perdidos > 0 ? config.racha(datos.dificultadCorazon) : 0);
+        }
         enviar(p, m);
+        if (bloque != null) avisarATodos(nivel.getServer());
+    }
+
+    private void acertarCorazon(MinecraftServer server, ServerPlayer p) {
+        DatosMundo.Jugador j = datos.jugador(p.getUUID().toString());
+        int meta = config.racha(datos.dificultadCorazon);
+        boolean faltaban = j.perdidos > 0;
+        boolean recupera = Corazones.acierto(j, meta);
+        datos.guardar();
+
+        JsonObject m = new JsonObject();
+        m.addProperty("t", "rc");
+        m.addProperty("racha", j.racha);
+        m.addProperty("meta", faltaban ? meta : 0);
+        m.addProperty("rec", recupera);
+        enviar(p, m);
+        if (recupera) {
+            aplicarCorazones(server, p, j);
+            p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + 2.0F));
+            server.getPlayerList().broadcastSystemMessage(Component.literal("\u00a7a\u2764 ")
+                    .append(p.getName())
+                    .append(Component.literal("\u00a7a recuper\u00f3 un coraz\u00f3n con " + meta + " aciertos seguidos.")),
+                    false);
+        }
     }
 
     private void responder(MinecraftServer server, ServerPlayer p, int opcion) {
         Pendiente q = pendientes.remove(p.getUUID());
         if (q == null) return;
         boolean acierto = System.nanoTime() <= q.limite() && opcion == q.correcta();
+        // Va antes del resultado para que la pantalla ya sepa la racha
+        if (acierto && q.bloque() == null) acertarCorazon(server, p);
         enviarResultado(p, opcion, q.correcta(), acierto);
         if (!acierto) {
             fallar(server, p.getUUID(), q);
@@ -336,7 +427,7 @@ public class QuizBlock implements ModInitializer {
             // Si otro jugador ya lo desbloqueo, no se elimina
             if (!datos.desbloqueados.contains(idBloque)) eliminar(server, q.bloque());
         } else {
-            datos.jugador(id.toString()).perdidos += Math.max(1, config.corazonesPorFallo);
+            Corazones.fallo(datos.jugador(id.toString()), Math.max(1, config.corazonesPorFallo));
             datos.guardar();
         }
     }
@@ -357,6 +448,8 @@ public class QuizBlock implements ModInitializer {
         if (datos == null) return;
 
         contador++;
+        // La barra de accion se borra sola: se repite mientras dure la pregunta
+        if (contador % 20 == 0 && !pendientes.isEmpty()) avisarATodos(server);
         if (contador % 5 == 0) AntiTrampas.vigilar(server, datos);
         if (datos.modo == null) {
             tickSala(server);
@@ -376,15 +469,11 @@ public class QuizBlock implements ModInitializer {
         if (pendientes.containsKey(p.getUUID())) return;
 
         // El tiempo solo corre mientras juegas y se guarda al salir
-        int intervalo = config.minutos(datos.dificultadCorazon) * 60 * 20;
-        if (j.ticks <= 0 || j.ticks > intervalo) j.ticks = intervalo;
+        if (j.ticks <= 0 || j.ticks > config.maximoTicks()) j.ticks = siguienteEspera();
         j.ticks--;
-        if (j.ticks == 200) {
-            p.connection.send(new ClientboundSystemChatPacket(
-                    Component.literal("\u00a7ePregunta de Heart Risk en 10 segundos..."), true));
-        }
         if (j.ticks <= 0) {
-            j.ticks = intervalo;
+            // Se sortea ya la siguiente; empieza a contar cuando respondas esta
+            j.ticks = siguienteEspera();
             Dificultad d = switch (datos.dificultadCorazon) {
                 case 0 -> Dificultad.FACIL;
                 case 1 -> Dificultad.INTERMEDIO;
@@ -392,6 +481,10 @@ public class QuizBlock implements ModInitializer {
             };
             preguntar(p, d, (ServerLevel) p.level(), BlockPos.ZERO, null);
         }
+    }
+
+    private int siguienteEspera() {
+        return Corazones.intervalo(config.esperaTicks(), config.maximoTicks(), azar);
     }
 
     /** Ajusta la vida maxima. Al perder el ultimo corazon mueres y vuelves a tener los diez. */
