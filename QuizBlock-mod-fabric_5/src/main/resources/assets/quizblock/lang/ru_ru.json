@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s пытается %2$s. Вот это читер!",
+  "quizblock.accion.objetos": "выдать себе предметы",
+  "quizblock.accion.modo": "сменить режим игры",
+  "quizblock.accion.dificultad": "изменить сложность",
+  "quizblock.accion.teletransporte": "телепортироваться",
+  "quizblock.accion.criaturas": "призвать существ",
+  "quizblock.accion.matar": "убить командой",
+  "quizblock.accion.ventajas": "получить преимущество",
+  "quizblock.accion.clima": "изменить время или погоду",
+  "quizblock.accion.reglas": "изменить правила игры",
+  "quizblock.accion.mundo": "изменить мир командами",
+  "quizblock.accion.secretos": "узнать секреты мира",
+  "quizblock.accion.comando": "использовать команду /%s"
+}

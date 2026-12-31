@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s prøvde å %2$s. For en juksemaker!",
+  "quizblock.accion.objetos": "gi seg selv gjenstander",
+  "quizblock.accion.modo": "bytte spillmodus",
+  "quizblock.accion.dificultad": "endre vanskelighetsgraden",
+  "quizblock.accion.teletransporte": "teleportere seg",
+  "quizblock.accion.criaturas": "tilkalle skapninger",
+  "quizblock.accion.matar": "drepe med en kommando",
+  "quizblock.accion.ventajas": "gi seg selv fordeler",
+  "quizblock.accion.clima": "endre tiden eller været",
+  "quizblock.accion.reglas": "endre spillreglene",
+  "quizblock.accion.mundo": "endre verden med kommandoer",
+  "quizblock.accion.secretos": "avsløre verdens hemmeligheter",
+  "quizblock.accion.comando": "bruke kommandoen /%s"
+}

@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s yritti %2$s. Mikä huijari!",
+  "quizblock.accion.objetos": "antaa itselleen esineitä",
+  "quizblock.accion.modo": "vaihtaa pelitilaa",
+  "quizblock.accion.dificultad": "muuttaa vaikeustasoa",
+  "quizblock.accion.teletransporte": "teleportata",
+  "quizblock.accion.criaturas": "kutsua olentoja",
+  "quizblock.accion.matar": "tappaa komennolla",
+  "quizblock.accion.ventajas": "antaa itselleen etuja",
+  "quizblock.accion.clima": "muuttaa aikaa tai säätä",
+  "quizblock.accion.reglas": "muuttaa pelin sääntöjä",
+  "quizblock.accion.mundo": "muokata maailmaa komennoilla",
+  "quizblock.accion.secretos": "paljastaa maailman salaisuuksia",
+  "quizblock.accion.comando": "käyttää komentoa /%s"
+}

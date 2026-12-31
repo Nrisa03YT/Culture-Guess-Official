@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/heart/hardcore_full.png",
+      "ascent": 14,
+      "height": 18,
+      "chars": ["\ue5a1"]
+    }
+  ]
+}

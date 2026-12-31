@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s 試圖%2$s。真是個作弊仔！",
+  "quizblock.accion.objetos": "給自己物品",
+  "quizblock.accion.modo": "更改遊戲模式",
+  "quizblock.accion.dificultad": "更改難度",
+  "quizblock.accion.teletransporte": "傳送",
+  "quizblock.accion.criaturas": "召喚生物",
+  "quizblock.accion.matar": "用指令擊殺",
+  "quizblock.accion.ventajas": "給自己增益",
+  "quizblock.accion.clima": "更改時間或天氣",
+  "quizblock.accion.reglas": "更改遊戲規則",
+  "quizblock.accion.mundo": "用指令修改世界",
+  "quizblock.accion.secretos": "窺探世界的秘密",
+  "quizblock.accion.comando": "使用 /%s 指令"
+}

@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$sが%2$sとしました。とんだズル野郎！",
+  "quizblock.accion.objetos": "アイテムを自分に与えよう",
+  "quizblock.accion.modo": "ゲームモードを変えよう",
+  "quizblock.accion.dificultad": "難易度を変えよう",
+  "quizblock.accion.teletransporte": "テレポートしよう",
+  "quizblock.accion.criaturas": "生き物を召喚しよう",
+  "quizblock.accion.matar": "コマンドで倒そう",
+  "quizblock.accion.ventajas": "自分を有利にしよう",
+  "quizblock.accion.clima": "時間や天気を変えよう",
+  "quizblock.accion.reglas": "ゲームルールを変えよう",
+  "quizblock.accion.mundo": "コマンドで世界を書き換えよう",
+  "quizblock.accion.secretos": "世界の秘密を暴こう",
+  "quizblock.accion.comando": "/%sコマンドを使おう"
+}

@@ -1,0 +1,290 @@
+# Formato:
+#   P|nivel|pregunta|CORRECTA|incorrecta|incorrecta|incorrecta
+#   C|nivel|pais|capital            (las incorrectas salen solas)
+#   E|nivel|elemento|simbolo        (las incorrectas salen solas)
+# Niveles: 1 facil, 2 intermedio, 3 dificil, 4 muy dificil
+P|1|¿Cuántos días tiene un año bisiesto?|366|365|364|360
+P|1|¿Cuál es el planeta más cercano al Sol?|Mercurio|Venus|Marte|La Tierra
+P|1|¿Qué gas necesitamos respirar para vivir?|Oxígeno|Nitrógeno|Helio|Hidrógeno
+P|1|¿Cuántos lados tiene un hexágono?|6|5|7|8
+P|1|¿Cuál es el océano más grande del mundo?|Pacífico|Atlántico|Índico|Ártico
+P|1|¿Cuál es el mamífero más grande del mundo?|Ballena azul|Elefante africano|Jirafa|Orca
+P|1|¿En qué continente está Egipto?|África|Asia|Europa|Oceanía
+P|1|¿Cuántos minutos tiene una hora y media?|90|80|100|150
+P|1|¿Qué animal es conocido como el rey de la selva?|León|Tigre|Elefante|Gorila
+P|1|¿Cuál es el resultado de 8 x 7?|56|54|64|48
+P|1|¿Qué idioma se habla principalmente en Brasil?|Portugués|Español|Francés|Italiano
+P|1|¿Cuántos colores se nombran tradicionalmente en el arcoíris?|7|5|6|8
+P|1|¿Qué órgano bombea la sangre por el cuerpo?|Corazón|Pulmón|Hígado|Riñón
+P|1|¿En qué país están las pirámides de Guiza?|Egipto|México|Perú|Grecia
+P|1|¿A qué temperatura hierve el agua al nivel del mar?|100 °C|90 °C|120 °C|80 °C
+P|1|¿Cuántas patas tiene una araña?|8|6|10|12
+P|1|¿Cuál es el satélite natural de la Tierra?|La Luna|El Sol|Marte|Titán
+P|1|¿Qué instrumento tiene teclas blancas y negras?|Piano|Guitarra|Violín|Flauta
+P|1|¿Quién escribió Don Quijote de la Mancha?|Miguel de Cervantes|Lope de Vega|Federico García Lorca|Pablo Neruda
+P|1|¿Cuántas horas tiene un día?|24|12|36|48
+P|1|¿Qué planeta es conocido como el planeta rojo?|Marte|Júpiter|Venus|Saturno
+P|1|¿De qué color se obtiene al mezclar azul y amarillo?|Verde|Naranja|Violeta|Marrón
+P|1|¿En qué país se encuentra la Torre Eiffel?|Francia|Italia|España|Inglaterra
+P|1|¿Cuál es el primer mes del año?|Enero|Marzo|Diciembre|Febrero
+P|1|¿Qué animal produce la miel?|Abeja|Avispa|Hormiga|Mariposa
+P|1|¿Cuántos jugadores tiene un equipo de fútbol en el campo?|11|9|10|12
+P|1|¿Cuál es la mitad de 250?|125|115|150|105
+P|1|¿Qué estación sigue al verano?|Otoño|Invierno|Primavera|Verano
+P|1|¿Cómo se llama la cría de la rana?|Renacuajo|Larva|Potrillo|Cachorro
+P|1|¿Cuál es el triple de 15?|45|30|35|60
+P|2|¿En qué año llegó Cristóbal Colón a América?|1492|1500|1485|1521
+P|2|¿Cuál es el río más caudaloso del mundo?|Amazonas|Nilo|Yangtsé|Misisipi
+P|2|¿Quién pintó La Mona Lisa?|Leonardo da Vinci|Miguel Ángel|Rafael|Botticelli
+P|2|¿Cuál es el planeta más grande del sistema solar?|Júpiter|Saturno|Neptuno|Urano
+P|2|¿En qué año llegó el ser humano a la Luna?|1969|1965|1972|1959
+P|2|¿Cuál es la raíz cuadrada de 144?|12|14|11|16
+P|2|¿Quién escribió Cien años de soledad?|Gabriel García Márquez|Mario Vargas Llosa|Julio Cortázar|Jorge Luis Borges
+P|2|¿En qué país se encuentra Machu Picchu?|Perú|Bolivia|Ecuador|México
+P|2|¿Cuántos huesos tiene un adulto humano, aproximadamente?|206|180|250|312
+P|2|¿Qué gas absorben las plantas en la fotosíntesis?|Dióxido de carbono|Oxígeno|Nitrógeno|Metano
+P|2|¿Quién propuso la teoría de la relatividad?|Albert Einstein|Isaac Newton|Nikola Tesla|Niels Bohr
+P|2|¿En qué año comenzó la Segunda Guerra Mundial?|1939|1914|1941|1945
+P|2|¿Cuál es el desierto cálido más grande del mundo?|Sahara|Gobi|Kalahari|Atacama
+P|2|¿Qué civilización construyó Chichén Itzá?|Maya|Inca|Romana|Egipcia
+P|2|¿Cuál es el órgano más grande del cuerpo humano?|La piel|El hígado|El cerebro|El pulmón
+P|2|¿Qué parte de la célula guarda la mayor parte del ADN?|Núcleo|Membrana|Citoplasma|Ribosoma
+P|2|¿Cuánto suman los ángulos internos de un triángulo?|180 grados|90 grados|270 grados|360 grados
+P|2|¿Quién pintó La noche estrellada?|Vincent van Gogh|Claude Monet|Salvador Dalí|Pablo Picasso
+P|2|¿En qué ciudad está el Coliseo?|Roma|Atenas|Milán|Estambul
+P|2|¿Cuál es el metal líquido a temperatura ambiente?|Mercurio|Plomo|Estaño|Aluminio
+P|2|¿Cuántas cuerdas tiene un violín?|4|5|6|3
+P|2|¿Qué cordillera recorre el oeste de Sudamérica?|Los Andes|Los Alpes|El Himalaya|Los Urales
+P|2|¿Cuál es el número primo más pequeño?|2|1|3|0
+P|2|¿Quién escribió Romeo y Julieta?|William Shakespeare|Charles Dickens|Molière|Dante Alighieri
+P|3|¿En qué año cayó el Imperio romano de Occidente?|476|410|1453|395
+P|3|¿En qué año cayó Constantinopla ante los otomanos?|1453|1492|1204|1389
+P|3|¿Quién formuló las tres leyes del movimiento planetario?|Johannes Kepler|Galileo Galilei|Nicolás Copérnico|Tycho Brahe
+P|3|¿Cuál es el lago de agua dulce más profundo del mundo?|Baikal|Tanganica|Superior|Victoria
+P|3|¿En qué año comenzó la Revolución francesa?|1789|1776|1804|1815
+P|3|¿Quién escribió La metamorfosis?|Franz Kafka|Thomas Mann|Albert Camus|Hermann Hesse
+P|3|¿Qué orgánulo produce la mayor parte del ATP de la célula?|Mitocondria|Aparato de Golgi|Lisosoma|Ribosoma
+P|3|¿Quién descubrió la penicilina?|Alexander Fleming|Louis Pasteur|Robert Koch|Joseph Lister
+P|3|¿En qué año cayó el Muro de Berlín?|1989|1991|1985|1979
+P|3|¿Quién compuso Las cuatro estaciones?|Antonio Vivaldi|Johann Sebastian Bach|Wolfgang A. Mozart|Joseph Haydn
+P|3|¿Cuál fue la capital del Imperio inca?|Cusco|Quito|Cajamarca|Lima
+P|3|¿Qué estrecho separa España de Marruecos?|Gibraltar|Bósforo|Magallanes|Ormuz
+P|3|¿Cuál es la derivada de x al cuadrado?|2x|x|x al cubo entre 3|2
+P|3|¿Qué filósofo fue maestro de Alejandro Magno?|Aristóteles|Platón|Sócrates|Epicuro
+P|3|¿En qué año se firmó la Declaración de Independencia de EE. UU.?|1776|1783|1789|1765
+P|3|¿Cuánto es el 15 % de 340?|51|45|54|61
+P|3|¿Qué vitamina produce la piel con la luz solar?|Vitamina D|Vitamina C|Vitamina A|Vitamina K
+P|3|¿Quién pintó Las meninas?|Diego Velázquez|Francisco de Goya|El Greco|Bartolomé E. Murillo
+P|3|¿Cuál es el hueso más largo del cuerpo humano?|Fémur|Tibia|Húmero|Peroné
+P|3|¿Qué expedición completó la primera vuelta al mundo?|La de Magallanes y Elcano|La de Cristóbal Colón|La de James Cook|La de Vasco da Gama
+P|3|¿Quién escribió La Odisea, según la tradición?|Homero|Virgilio|Sófocles|Hesíodo
+P|3|¿Cuál es el país más extenso de Sudamérica?|Brasil|Argentina|Perú|Colombia
+P|3|¿Cuál es la velocidad aproximada de la luz en el vacío?|300 000 km/s|150 000 km/s|30 000 km/s|1 000 000 km/s
+P|4|¿En qué año se firmó la Paz de Westfalia?|1648|1618|1659|1713
+P|4|¿Quién demostró el último teorema de Fermat?|Andrew Wiles|Grigori Perelman|Leonhard Euler|Terence Tao
+P|4|¿Cuál es la constante de Avogadro, aproximadamente?|6,022 x 10^23|6,626 x 10^-34|1,602 x 10^-19|3,141 x 10^23
+P|4|¿En qué año fue la batalla de Lepanto?|1571|1588|1525|1453
+P|4|¿Quién escribió En busca del tiempo perdido?|Marcel Proust|Gustave Flaubert|James Joyce|Stendhal
+P|4|¿Cuál es el punto conocido más profundo de los océanos?|Abismo Challenger|Fosa de Puerto Rico|Fosa de Java|Fosa de Tonga
+P|4|¿Qué partícula fue confirmada en el CERN en 2012?|Bosón de Higgs|Neutrino|Quark top|Gravitón
+P|4|¿Quién fue el primer emperador de una China unificada?|Qin Shi Huang|Kublai Kan|Liu Bang|Wu de Han
+P|4|¿En qué año se publicó El origen de las especies?|1859|1831|1871|1845
+P|4|¿Qué enzima abre la doble hélice durante la replicación del ADN?|Helicasa|Ligasa|Primasa|Amilasa
+P|4|¿Cuánto es la integral de 1/x dx?|ln(abs x) + C|-1/x² + C|x² / 2 + C|e^x + C
+P|4|¿Qué tratado de 1494 repartió el mundo entre Castilla y Portugal?|Tordesillas|Utrecht|Alcáçovas|Zaragoza
+P|4|¿Quién compuso La consagración de la primavera?|Ígor Stravinski|Serguéi Prokófiev|Claude Debussy|Maurice Ravel
+P|4|¿Cuál es el hueso en forma de U que sostiene la lengua?|Hioides|Vómer|Esfenoides|Etmoides
+P|4|¿Qué matemático publicó los teoremas de incompletitud en 1931?|Kurt Gödel|David Hilbert|Alan Turing|Bertrand Russell
+P|4|¿En qué año fue la batalla de Manzikert?|1071|1099|1187|1054
+P|4|¿Cuál es la montaña más alta de África?|Kilimanjaro|Monte Kenia|Ruwenzori|Atlas
+P|4|¿Quién escribió la novela japonesa La historia de Genji?|Murasaki Shikibu|Sei Shonagon|Matsuo Basho|Yukio Mishima
+P|4|¿Qué número atómico tiene el wolframio?|74|72|76|82
+P|4|¿En qué concilio de 325 se condenó el arrianismo?|Nicea|Trento|Éfeso|Calcedonia
+P|4|¿Qué físico enunció el principio de exclusión?|Wolfgang Pauli|Werner Heisenberg|Paul Dirac|Max Born
+P|4|¿Quién pintó El jardín de las delicias?|El Bosco|Pieter Brueghel|Jan van Eyck|Alberto Durero
+P|4|¿En qué año se produjo la Revolución Gloriosa inglesa?|1688|1649|1660|1707
+P|4|¿Cuál es la capa de la atmósfera donde suelen verse las auroras?|Termosfera|Troposfera|Estratosfera|Mesosfera
+C|1|Francia|París
+C|1|España|Madrid
+C|1|Italia|Roma
+C|1|Japón|Tokio
+C|1|Perú|Lima
+C|1|México|Ciudad de México
+C|1|Argentina|Buenos Aires
+C|1|Alemania|Berlín
+C|1|Reino Unido|Londres
+C|1|Rusia|Moscú
+C|1|China|Pekín
+C|1|Colombia|Bogotá
+C|2|Canadá|Ottawa
+C|2|Australia|Canberra
+C|2|Brasil|Brasilia
+C|2|Turquía|Ankara
+C|2|Egipto|El Cairo
+C|2|Grecia|Atenas
+C|2|Portugal|Lisboa
+C|2|Ecuador|Quito
+C|2|Venezuela|Caracas
+C|2|Uruguay|Montevideo
+C|2|Noruega|Oslo
+C|2|Austria|Viena
+C|2|Tailandia|Bangkok
+C|2|Cuba|La Habana
+C|3|Nueva Zelanda|Wellington
+C|3|Marruecos|Rabat
+C|3|Vietnam|Hanói
+C|3|Finlandia|Helsinki
+C|3|Islandia|Reikiavik
+C|3|Pakistán|Islamabad
+C|3|Kenia|Nairobi
+C|3|Etiopía|Adís Abeba
+C|3|Filipinas|Manila
+C|3|Eslovenia|Liubliana
+C|3|Croacia|Zagreb
+C|3|Mongolia|Ulán Bator
+C|3|Arabia Saudita|Riad
+C|4|Kazajistán|Astaná
+C|4|Myanmar|Naipyidó
+C|4|Burkina Faso|Uagadugú
+C|4|Bután|Timbu
+C|4|Kirguistán|Biskek
+C|4|Tayikistán|Dusambé
+C|4|Surinam|Paramaribo
+C|4|Brunéi|Bandar Seri Begawan
+C|4|Eritrea|Asmara
+C|4|Lesoto|Maseru
+C|4|Botsuana|Gaborone
+C|4|Vanuatu|Port Vila
+C|4|Liechtenstein|Vaduz
+C|4|Turkmenistán|Asjabad
+E|1|oxígeno|O
+E|1|hidrógeno|H
+E|1|carbono|C
+E|1|nitrógeno|N
+E|1|helio|He
+E|2|hierro|Fe
+E|2|oro|Au
+E|2|plata|Ag
+E|2|sodio|Na
+E|2|calcio|Ca
+E|2|cobre|Cu
+E|3|potasio|K
+E|3|plomo|Pb
+E|3|estaño|Sn
+E|3|mercurio|Hg
+E|3|fósforo|P
+E|3|manganeso|Mn
+E|4|wolframio|W
+E|4|antimonio|Sb
+E|4|estroncio|Sr
+E|4|molibdeno|Mo
+E|4|rutenio|Ru
+E|4|osmio|Os
+E|4|itrio|Y
+P|1|¿Cuántos meses tiene un año?|12|10|11|13
+P|1|¿Qué animal dice "miau"?|Gato|Perro|Vaca|Oveja
+P|1|¿Cuántos días tiene una semana?|7|5|6|8
+P|1|¿Cuál es el resultado de 9 + 6?|15|14|16|13
+P|1|¿Qué fruta es amarilla y alargada?|Plátano|Manzana|Uva|Cereza
+P|1|¿En qué estado está el hielo?|Sólido|Líquido|Gaseoso|Plasma
+P|1|¿Qué estrella está en el centro del sistema solar?|El Sol|Sirio|La estrella polar|Vega
+P|1|¿Cuántos centímetros tiene un metro?|100|10|1000|50
+P|1|¿Qué animal tiene una trompa larga?|Elefante|Rinoceronte|Hipopótamo|Camello
+P|1|¿Con qué sentido percibimos los olores?|Olfato|Gusto|Tacto|Oído
+P|1|¿Cuál de estos animales es un ave?|Pingüino|Murciélago|Delfín|Rana
+P|1|¿Qué figura no tiene lados rectos?|Círculo|Cuadrado|Triángulo|Rombo
+P|1|¿Cuántos segundos tiene un minuto?|60|100|30|90
+P|1|¿Qué se usa para saber dónde está el norte?|Brújula|Termómetro|Balanza|Regla
+P|1|¿De qué animal se obtiene normalmente la lana?|Oveja|Cerdo|Caballo|Pato
+P|1|¿Cuál es el resultado de 100 - 37?|63|73|67|53
+P|1|¿Qué parte de la planta suele absorber el agua?|Raíz|Flor|Fruto|Semilla
+P|1|¿Qué deporte se juega con raqueta y pelota amarilla?|Tenis|Golf|Béisbol|Rugby
+P|1|¿En qué país se originó la pizza moderna?|Italia|Francia|Estados Unidos|Grecia
+P|1|¿Cuál es el plural de "pez"?|Peces|Pezes|Pezs|Peses
+P|1|¿Cuántos dedos hay normalmente en las dos manos?|10|8|12|20
+P|1|¿Qué animal es famoso por moverse muy lentamente?|Caracol|Guepardo|Liebre|Halcón
+P|1|¿De dónde sale el Sol al amanecer?|Este|Oeste|Norte|Sur
+P|1|¿Qué número romano representa el 10?|X|V|L|C
+P|1|¿Cuál es el femenino de "rey"?|Reina|Princesa|Duquesa|Emperatriz
+P|1|¿Qué insecto nace de una oruga?|Mariposa|Abeja|Mosca|Grillo
+P|1|¿Cuánto es la cuarta parte de 100?|25|20|40|50
+P|1|¿Qué bebida producen las vacas?|Leche|Jugo|Café|Té
+P|1|¿Qué planeta habitamos?|La Tierra|Marte|Venus|Júpiter
+P|1|¿Cuántas ruedas tiene un triciclo?|3|2|4|6
+P|1|¿Cuál es lo contrario de "frío"?|Caliente|Húmedo|Seco|Blando
+P|1|¿Qué animal salta y lleva a su cría en una bolsa?|Canguro|Conejo|Rana|Mono
+P|1|¿Cuántas letras tiene la palabra "bloque"?|6|5|7|4
+P|1|¿Qué usamos para ver la hora?|Reloj|Mapa|Lupa|Imán
+P|1|¿Cuál es el doble de 35?|70|65|75|60
+P|1|¿Qué color tiene una esmeralda?|Verde|Rojo|Azul|Amarillo
+P|1|¿Qué ciencia estudia los números?|Matemáticas|Biología|Historia|Geografía
+P|1|¿Qué pez es famoso por sus dientes afilados y vive en ríos?|Piraña|Salmón|Sardina|Carpa
+P|1|¿Cuál es la última letra del alfabeto español?|Z|Y|X|W
+P|1|¿En qué continente está España?|Europa|África|América|Asia
+P|2|¿Cuál es el país más grande del mundo por superficie?|Rusia|Canadá|China|Estados Unidos
+P|2|¿Cuántos planetas tiene el sistema solar?|8|7|9|10
+P|2|¿Quién pintó el Guernica?|Pablo Picasso|Joan Miró|Salvador Dalí|Diego Rivera
+P|2|¿Cuál es la fórmula química del agua?|H2O|CO2|O2|NaCl
+P|2|¿Qué inventor patentó el teléfono en 1876?|Alexander Graham Bell|Thomas Edison|Guglielmo Marconi|Samuel Morse
+P|2|¿En qué país se originaron los Juegos Olímpicos?|Grecia|Italia|Egipto|Francia
+P|2|¿Cuál es el animal terrestre más rápido?|Guepardo|León|Caballo|Antílope
+P|2|¿Cuántos grados tiene un ángulo recto?|90|45|180|60
+P|2|¿Qué país tiene forma parecida a una bota?|Italia|Chile|Portugal|Grecia
+P|2|¿Cuánto es 12 x 12?|144|124|132|154
+P|2|¿Quién fue el primer ser humano en pisar la Luna?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn
+P|2|¿Cuál es el idioma con más hablantes nativos?|Chino mandarín|Inglés|Hindi|Árabe
+P|2|¿Qué tipo de animal es la ballena?|Mamífero|Pez|Anfibio|Reptil
+P|2|¿Cómo se llama el paso de líquido a gas?|Vaporización|Fusión|Condensación|Solidificación
+P|2|¿De qué imperio fue Augusto el primer emperador?|Romano|Persa|Otomano|Mongol
+P|2|¿En qué océano está Hawái?|Pacífico|Atlántico|Índico|Ártico
+P|2|¿Cuántas piezas de ajedrez tiene cada jugador al empezar?|16|12|18|20
+P|2|¿Qué científico enunció la ley de la gravitación universal?|Isaac Newton|Galileo Galilei|Albert Einstein|Arquímedes
+P|2|¿Qué órgano filtra la sangre y produce la orina?|Riñón|Páncreas|Bazo|Estómago
+P|2|¿Cuál es el nombre de la galaxia en la que vivimos?|Vía Láctea|Andrómeda|Triángulo|Sombrero
+P|2|¿En qué país está el Taj Mahal?|India|Irán|Pakistán|Tailandia
+P|2|¿Cuánto es 2 elevado a la 5?|32|25|10|64
+P|3|¿En qué año comenzó la Primera Guerra Mundial?|1914|1912|1918|1939
+P|3|¿Quién escribió Crimen y castigo?|Fiódor Dostoyevski|León Tolstói|Antón Chéjov|Iván Turguénev
+P|3|¿Cuál es el número atómico del carbono?|6|8|12|14
+P|3|¿Qué rey francés fue conocido como el Rey Sol?|Luis XIV|Luis XVI|Francisco I|Enrique IV
+P|3|¿Cuál es el planeta con un día más largo que su año?|Venus|Mercurio|Marte|Neptuno
+P|3|¿Quién pintó el techo de la Capilla Sixtina?|Miguel Ángel|Rafael|Leonardo da Vinci|Tiziano
+P|3|¿Qué general argentino liberó Chile junto a O'Higgins?|José de San Martín|Simón Bolívar|Antonio José de Sucre|Miguel Hidalgo
+P|3|¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Agorafobia|Acrofobia|Aracnofobia
+P|3|¿En qué año se hundió el Titanic?|1912|1905|1920|1898
+P|3|¿Cuál es la moneda oficial de Japón?|Yen|Yuan|Won|Rupia
+P|3|¿Qué mar no tiene costas continentales y está en el Atlántico?|Mar de los Sargazos|Mar del Norte|Mar Báltico|Mar Caribe
+P|3|¿Qué tipo de sangre se considera donante universal de glóbulos rojos?|O negativo|AB positivo|A negativo|O positivo
+P|3|¿Quién escribió la Divina comedia?|Dante Alighieri|Petrarca|Boccaccio|Maquiavelo
+P|3|¿Cuánto es el factorial de 5?|120|60|25|720
+P|3|¿Cuál es la roca fundida que aún está bajo la superficie?|Magma|Lava|Basalto|Obsidiana
+P|4|¿En qué año se coronó emperador Carlomagno?|800|768|843|962
+P|4|¿Quién escribió la Crítica de la razón pura?|Immanuel Kant|G. W. F. Hegel|David Hume|René Descartes
+P|4|¿Cuál es la unidad del SI para la inductancia?|Henrio|Faradio|Tesla|Weber
+P|4|¿Qué faraona gobernó Egipto y construyó el templo de Deir el-Bahari?|Hatshepsut|Nefertiti|Cleopatra|Nefertari
+P|4|¿En qué año fue la batalla de Hastings?|1066|1016|1215|1099
+P|4|¿Qué aminoácido es el más pequeño?|Glicina|Alanina|Serina|Valina
+P|4|¿Quién compuso la ópera Fidelio?|Ludwig van Beethoven|Richard Wagner|Giuseppe Verdi|Carl Maria von Weber
+P|4|¿Cuál es el país sin salida al mar más extenso?|Kazajistán|Mongolia|Chad|Bolivia
+P|4|¿Qué astrónomo dio nombre a la brecha principal de los anillos de Saturno?|Giovanni Cassini|Christiaan Huygens|William Herschel|Johann Encke
+P|4|¿En qué año se promulgó la Carta Magna inglesa?|1215|1066|1258|1348
+P|4|¿Quién pintó La balsa de la Medusa?|Théodore Géricault|Eugène Delacroix|Jacques-Louis David|Gustave Courbet
+P|4|¿Cuál es el logaritmo en base 2 de 1024?|10|9|12|8
+P|4|¿Bajo qué dinastía china navegó el almirante Zheng He?|Ming|Tang|Song|Qing
+P|4|¿Qué elemento tiene el punto de fusión más alto entre los metales?|Wolframio|Titanio|Platino|Hierro
+C|1|Estados Unidos|Washington D. C.
+C|1|Chile|Santiago
+C|2|Suecia|Estocolmo
+C|2|Polonia|Varsovia
+C|2|Irlanda|Dublín
+C|2|India|Nueva Delhi
+C|2|Corea del Sur|Seúl
+C|3|Rumania|Bucarest
+C|3|Bulgaria|Sofía
+C|3|Jordania|Amán
+C|3|Nepal|Katmandú
+C|3|Uzbekistán|Taskent
+C|4|Madagascar|Antananarivo
+C|4|Namibia|Windhoek
+C|4|Laos|Vientián
+C|4|Fiyi|Suva

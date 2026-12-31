@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s %2$s çalıştı. Tam bir hilebaz!",
+  "quizblock.accion.objetos": "kendine eşya vermeye",
+  "quizblock.accion.modo": "oyun modunu değiştirmeye",
+  "quizblock.accion.dificultad": "zorluğu değiştirmeye",
+  "quizblock.accion.teletransporte": "ışınlanmaya",
+  "quizblock.accion.criaturas": "yaratık çağırmaya",
+  "quizblock.accion.matar": "komutla öldürmeye",
+  "quizblock.accion.ventajas": "kendine avantaj sağlamaya",
+  "quizblock.accion.clima": "zamanı ya da havayı değiştirmeye",
+  "quizblock.accion.reglas": "oyun kurallarını değiştirmeye",
+  "quizblock.accion.mundo": "dünyayı komutlarla değiştirmeye",
+  "quizblock.accion.secretos": "dünyanın sırlarını öğrenmeye",
+  "quizblock.accion.comando": "/%s komutunu kullanmaya"
+}

@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s je poskusil %2$s. Kakšen goljuf!",
+  "quizblock.accion.objetos": "si dati predmete",
+  "quizblock.accion.modo": "spremeniti način igre",
+  "quizblock.accion.dificultad": "spremeniti težavnost",
+  "quizblock.accion.teletransporte": "se teleportirati",
+  "quizblock.accion.criaturas": "priklicati bitja",
+  "quizblock.accion.matar": "ubijati z ukazom",
+  "quizblock.accion.ventajas": "si dati prednosti",
+  "quizblock.accion.clima": "spremeniti čas ali vreme",
+  "quizblock.accion.reglas": "spremeniti pravila igre",
+  "quizblock.accion.mundo": "spreminjati svet z ukazi",
+  "quizblock.accion.secretos": "razkriti skrivnosti sveta",
+  "quizblock.accion.comando": "uporabiti ukaz /%s"
+}

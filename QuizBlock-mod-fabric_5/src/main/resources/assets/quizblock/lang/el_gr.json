@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "Ο/Η %1$s προσπάθησε να %2$s. Τι απατεώνας!",
+  "quizblock.accion.objetos": "δώσει αντικείμενα στον εαυτό του",
+  "quizblock.accion.modo": "αλλάξει λειτουργία παιχνιδιού",
+  "quizblock.accion.dificultad": "αλλάξει τη δυσκολία",
+  "quizblock.accion.teletransporte": "τηλεμεταφερθεί",
+  "quizblock.accion.criaturas": "καλέσει πλάσματα",
+  "quizblock.accion.matar": "σκοτώσει με εντολή",
+  "quizblock.accion.ventajas": "δώσει πλεονεκτήματα στον εαυτό του",
+  "quizblock.accion.clima": "αλλάξει την ώρα ή τον καιρό",
+  "quizblock.accion.reglas": "αλλάξει τους κανόνες του παιχνιδιού",
+  "quizblock.accion.mundo": "αλλάξει τον κόσμο με εντολές",
+  "quizblock.accion.secretos": "αποκαλύψει τα μυστικά του κόσμου",
+  "quizblock.accion.comando": "χρησιμοποιήσει την εντολή /%s"
+}

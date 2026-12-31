@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s 试图%2$s。真是个作弊狂！",
+  "quizblock.accion.objetos": "给自己物品",
+  "quizblock.accion.modo": "更改游戏模式",
+  "quizblock.accion.dificultad": "更改难度",
+  "quizblock.accion.teletransporte": "传送",
+  "quizblock.accion.criaturas": "召唤生物",
+  "quizblock.accion.matar": "用命令击杀",
+  "quizblock.accion.ventajas": "给自己增益",
+  "quizblock.accion.clima": "更改时间或天气",
+  "quizblock.accion.reglas": "更改游戏规则",
+  "quizblock.accion.mundo": "用命令修改世界",
+  "quizblock.accion.secretos": "窥探世界的秘密",
+  "quizblock.accion.comando": "使用 /%s 命令"
+}

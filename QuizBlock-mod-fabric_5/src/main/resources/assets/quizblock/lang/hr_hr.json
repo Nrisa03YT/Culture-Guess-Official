@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s je pokušao %2$s. Kakav varalica!",
+  "quizblock.accion.objetos": "dati si predmete",
+  "quizblock.accion.modo": "promijeniti način igre",
+  "quizblock.accion.dificultad": "promijeniti težinu",
+  "quizblock.accion.teletransporte": "se teleportirati",
+  "quizblock.accion.criaturas": "prizvati stvorenja",
+  "quizblock.accion.matar": "ubiti naredbom",
+  "quizblock.accion.ventajas": "dati si prednosti",
+  "quizblock.accion.clima": "promijeniti vrijeme",
+  "quizblock.accion.reglas": "promijeniti pravila igre",
+  "quizblock.accion.mundo": "mijenjati svijet naredbama",
+  "quizblock.accion.secretos": "otkriti tajne svijeta",
+  "quizblock.accion.comando": "upotrijebiti naredbu /%s"
+}

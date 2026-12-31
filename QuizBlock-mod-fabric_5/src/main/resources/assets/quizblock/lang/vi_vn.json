@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s đã cố %2$s. Đúng là đồ gian lận!",
+  "quizblock.accion.objetos": "tự cho mình vật phẩm",
+  "quizblock.accion.modo": "đổi chế độ chơi",
+  "quizblock.accion.dificultad": "đổi độ khó",
+  "quizblock.accion.teletransporte": "dịch chuyển tức thời",
+  "quizblock.accion.criaturas": "triệu hồi sinh vật",
+  "quizblock.accion.matar": "giết bằng lệnh",
+  "quizblock.accion.ventajas": "tự tạo lợi thế cho mình",
+  "quizblock.accion.clima": "đổi thời gian hoặc thời tiết",
+  "quizblock.accion.reglas": "đổi luật chơi",
+  "quizblock.accion.mundo": "sửa thế giới bằng lệnh",
+  "quizblock.accion.secretos": "dò bí mật của thế giới",
+  "quizblock.accion.comando": "dùng lệnh /%s"
+}

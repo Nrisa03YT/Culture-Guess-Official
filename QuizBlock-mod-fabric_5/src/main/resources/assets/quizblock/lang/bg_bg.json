@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s се опита да %2$s. Какъв измамник!",
+  "quizblock.accion.objetos": "си даде предмети",
+  "quizblock.accion.modo": "смени режима на игра",
+  "quizblock.accion.dificultad": "промени трудността",
+  "quizblock.accion.teletransporte": "се телепортира",
+  "quizblock.accion.criaturas": "призове същества",
+  "quizblock.accion.matar": "убие с команда",
+  "quizblock.accion.ventajas": "си даде предимства",
+  "quizblock.accion.clima": "промени часа или времето",
+  "quizblock.accion.reglas": "промени правилата на играта",
+  "quizblock.accion.mundo": "промени света с команди",
+  "quizblock.accion.secretos": "разкрие тайните на света",
+  "quizblock.accion.comando": "използва командата /%s"
+}

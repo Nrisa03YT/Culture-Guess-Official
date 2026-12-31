@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s mencoba %2$s. Dasar curang!",
+  "quizblock.accion.objetos": "memberi dirinya barang",
+  "quizblock.accion.modo": "mengganti mode permainan",
+  "quizblock.accion.dificultad": "mengubah tingkat kesulitan",
+  "quizblock.accion.teletransporte": "berteleportasi",
+  "quizblock.accion.criaturas": "memanggil makhluk",
+  "quizblock.accion.matar": "membunuh dengan perintah",
+  "quizblock.accion.ventajas": "memberi dirinya keuntungan",
+  "quizblock.accion.clima": "mengubah waktu atau cuaca",
+  "quizblock.accion.reglas": "mengubah aturan permainan",
+  "quizblock.accion.mundo": "mengubah dunia dengan perintah",
+  "quizblock.accion.secretos": "mengintip rahasia dunia",
+  "quizblock.accion.comando": "memakai perintah /%s"
+}

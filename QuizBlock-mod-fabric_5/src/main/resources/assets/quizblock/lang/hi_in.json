@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s ने %2$s की कोशिश की। कितना बड़ा धोखेबाज़!",
+  "quizblock.accion.objetos": "खुद को चीज़ें देने",
+  "quizblock.accion.modo": "गेम मोड बदलने",
+  "quizblock.accion.dificultad": "कठिनाई बदलने",
+  "quizblock.accion.teletransporte": "टेलीपोर्ट करने",
+  "quizblock.accion.criaturas": "जीव बुलाने",
+  "quizblock.accion.matar": "कमांड से मारने",
+  "quizblock.accion.ventajas": "खुद को फ़ायदा पहुँचाने",
+  "quizblock.accion.clima": "समय या मौसम बदलने",
+  "quizblock.accion.reglas": "खेल के नियम बदलने",
+  "quizblock.accion.mundo": "कमांड से दुनिया बदलने",
+  "quizblock.accion.secretos": "दुनिया के राज़ जानने",
+  "quizblock.accion.comando": "/%s कमांड इस्तेमाल करने"
+}

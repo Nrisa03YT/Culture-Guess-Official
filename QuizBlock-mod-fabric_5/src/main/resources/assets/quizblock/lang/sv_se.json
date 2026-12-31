@@ -1,0 +1,15 @@
+{
+  "quizblock.trampa": "%1$s försökte %2$s. Vilken fuskare!",
+  "quizblock.accion.objetos": "ge sig själv föremål",
+  "quizblock.accion.modo": "byta spelläge",
+  "quizblock.accion.dificultad": "ändra svårighetsgraden",
+  "quizblock.accion.teletransporte": "teleportera sig",
+  "quizblock.accion.criaturas": "frammana varelser",
+  "quizblock.accion.matar": "döda med ett kommando",
+  "quizblock.accion.ventajas": "ge sig själv fördelar",
+  "quizblock.accion.clima": "ändra tiden eller vädret",
+  "quizblock.accion.reglas": "ändra spelreglerna",
+  "quizblock.accion.mundo": "ändra världen med kommandon",
+  "quizblock.accion.secretos": "avslöja världens hemligheter",
+  "quizblock.accion.comando": "använda kommandot /%s"
+}
